@@ -586,7 +586,7 @@ const appVersions = {
   audiorec: [{ label: '', version: '1.3.1' }],
   wavesmith: [{ label: '', version: '3.5.2' }],
   bookplayer: [{ label: '', version: '3.1.2' }],
-  shelfspoken: [{ label: '', version: '5.16.0' }],
+  shelfspoken: [{ label: '', version: '5.18.0' }],
   enki: [{ label: 'Mac', version: '2.2.1' }, { label: 'iPhone', version: '1.1.0' }],
   enkibridge: [{ label: '', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.1.0' }],
@@ -595,10 +595,10 @@ const appVersions = {
   sunkeeper: [{ label: '', version: '1.12.6' }],
   wattsup: [{ label: '', version: '1.17.0' }],
   firewatch: [{ label: '', version: '1.1.0' }],
-  e2drive: [{ label: '', version: '1.6.0' }],
+  e2drive: [{ label: '', version: '1.8.0' }],
   glucalyzer: [{ label: '', version: '2.0.0' }],
   biometric: [{ label: '', version: '1.1.2' }],
-  workouts: [{ label: '', version: '2.3.0' }]
+  workouts: [{ label: '', version: '2.4.0' }]
 };
 // END GENERATED VERSIONS
 
@@ -892,7 +892,9 @@ const apps = [
       { v: '5.15.0', text: 'A file integrity check gives every audiobook, PDF and EPUB a checksum and lists files whose contents changed unseen, naming an intact copy' },
       { v: '5.15.0', text: 'Clean-up mode, shared with E2Drive and off by default: only then does a smaller download take a kept original\'s place' },
       { v: '5.15.0', text: 'The list of Audible titles downloads chosen titles and asks before large changes' },
-      { v: '5.16.0', text: 'File integrity tells a retagged file from a damaged one by a checksum of the sound alone, can read the whole library in one go, opens with a one-line summary, and lists cloud copies that differ' }
+      { v: '5.16.0', text: 'File integrity tells a retagged file from a damaged one by a checksum of the sound alone, can read the whole library in one go, opens with a one-line summary, and lists cloud copies that differ' },
+      { v: '5.17.0', text: 'File integrity also checks every external drive plugged in and compares copies of the same file across drives, so a backup that no longer matches is found' },
+      { v: '5.18.0', text: 'A built-in guide in the Help menu shows each window with numbered marks explaining what every part does' }
     ],
     tech: 'SwiftData · CloudKit · App Intents · Core Spotlight · Foundation Models · Visual Intelligence · Vision · AudibleKit · audible-cli · OverDrive catalogue API · IDrive e2 · iTunes Search API · NavigationSplitView · GenreMapResolver · BackupService',
     screenshots: {
@@ -1274,7 +1276,11 @@ const apps = [
       { v: '1.4.0', text: 'Reads the format and tags of audiobooks in the cloud without downloading them, rewrites their tags on the server, and deletes chosen ones for ShelfSpoken while file changes from other apps are allowed' },
       { v: '1.5.0', text: 'Clean-up mode, shared with ShelfSpoken and off by default: Audiobook Sync keeps the smaller original and offers, unticked, to replace the cloud copy with it' },
       { v: '1.5.0', text: 'Downloads from the cloud are checked against its checksum, uploads carry the file\'s own, and a file found damaged is never uploaded' },
-      { v: '1.6.0', text: 'After each comparison, the cloud\'s audiobooks are checked against the checksums of the drive copies without downloading them, and any that differ are shown in ShelfSpoken' }
+      { v: '1.6.0', text: 'After each comparison, the cloud\'s audiobooks are checked against the checksums of the drive copies without downloading them, and any that differ are shown in ShelfSpoken' },
+      { v: '1.7.0', text: 'Each cloud bucket opens in its own window to browse like Finder, search, download and upload, with a built-in guide to every window' },
+      { v: '1.7.0', text: 'Audiobook Sync keeps one folder per bucket on each local copy and shows only the buckets you have chosen' },
+      { v: '1.8.0', text: 'Audiobook Sync finds books kept both as MP3 parts and as an M4B and clears out the MP3 parts once the running times agree' },
+      { v: '1.8.0', text: 'Bucket windows can delete selected files and folders, after a confirmation' }
     ],
     tech: 'File Provider (replicated extension) · S3 API with SigV4 signing · URLSession downloads · MenuBarExtra · SMAppService · Keychain · App Groups · Swift 6',
     screenshots: {
@@ -1421,7 +1427,8 @@ const apps = [
       { v: '2.1.0', text: 'Pull ups are logged as body weight, with no warm-up or plates, and dumbbell lifts skip the barbell warm-up' },
       { v: '2.1.1', text: 'A workout survives iOS closing the phone app in the background: the phone comes back with the session still running, including sets logged while it was locked' },
       { v: '2.2.0', text: 'Picking a lift says how the proposal compares to last time, and you can keep the last session instead. Each step of a ladder can be changed before you start, and the Log tab says which week of the block you are in' },
-      { v: '2.3.0', text: 'High-intensity running minutes: how long each week you spent at 90 to 100% of your max heart rate in the last mile of each run, charted against a weekly goal you set' }
+      { v: '2.3.0', text: 'High-intensity running minutes: how long each week you spent at 90 to 100% of your max heart rate in the last mile of each run, charted against a weekly goal you set' },
+      { v: '2.4.0', text: 'Spoken cues and the end-of-rest alert say \u201clast set\u201d when the set coming up is the lift\u2019s final one' }
     ],
     tech: 'HealthKit (background delivery, mirrored workout sessions) · WatchConnectivity · CloudKit (CKSyncEngine) · App Intents · Core Spotlight · AVSpeechSynthesizer · SwiftUI · watchOS · Canvas (custom charts) · MarkdownUI · Swift 6',
     screenshots: {
