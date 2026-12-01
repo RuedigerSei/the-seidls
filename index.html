@@ -584,9 +584,9 @@
 // build_site.py rewrites this block from each project's MARKETING_VERSION. Do not edit it.
 const appVersions = {
   audiorec: [{ label: '', version: '1.3.1' }],
-  wavesmith: [{ label: '', version: '3.5.2' }],
+  wavesmith: [{ label: '', version: '3.6.0' }],
   bookplayer: [{ label: '', version: '3.1.2' }],
-  shelfspoken: [{ label: '', version: '5.18.0' }],
+  shelfspoken: [{ label: '', version: '5.19.0' }],
   enki: [{ label: 'Mac', version: '2.2.1' }, { label: 'iPhone', version: '1.1.0' }],
   enkibridge: [{ label: '', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.1.0' }],
@@ -595,7 +595,7 @@ const appVersions = {
   sunkeeper: [{ label: '', version: '1.12.6' }],
   wattsup: [{ label: '', version: '1.17.0' }],
   firewatch: [{ label: '', version: '1.1.0' }],
-  e2drive: [{ label: '', version: '1.8.0' }],
+  e2drive: [{ label: '', version: '1.8.1' }],
   glucalyzer: [{ label: '', version: '2.0.0' }],
   biometric: [{ label: '', version: '1.1.2' }],
   workouts: [{ label: '', version: '2.4.0' }]
@@ -732,8 +732,10 @@ const apps = [
       { v: '3.5.2', text: 'The Python version\'s Audible sign-in picks the address up from the clipboard and shows each step, and every longer action shows its progress, with a report of IDrive e2 transfers' },
       { v: '3.5.2', text: 'The Python version\'s Quality Audit report is short, one line per finding with the files under Fix, and its Audible library can be filtered to the books not on your drives' },
       { v: '3.5.2', text: 'The Python version checks file integrity: each audiobook gets a checksum when it is unlocked, downloaded or audited, a Full audit lists files whose contents changed unseen with an intact copy named, and uploads and downloads to the cloud are verified against it' },
+      { v: '3.5.3', text: 'The Python version\'s Upload replaces a book stored under an untidy name with a tidy copy, compares files another tool uploaded in other-sized pieces, and leaves a report on IDrive e2 for E2Drive after every upload; every edit, rename and new file is logged with before and after' },
       { v: '3.5.2', text: 'The Python version\'s Clean-up mode, off by default, is the only time a smaller copy may replace a larger one in the cloud or among the unlocked originals' },
       { v: '3.5.2', text: 'The Python version\'s file integrity check also keeps a checksum of the sound alone, so retagged files are told apart from damaged ones, can read the whole library in one go, opens with a one-line summary, and compares more cloud copies, wherever they are filed' }
+      { v: '3.6.0', text: 'An unlocked or tidied audiobook keeps the book\'s title in the album only, without Audible\'s "Audiobook" genre, and carries Apple\'s audiobook marker, so players show the book by its album and a car shows the chapter title instead' },
     ],
     tech: 'AVFoundation · AVAssetReader/Writer · AVAssetExportSession · ffmpeg · audible-cli · AudibleKit',
     screenshots: {
@@ -894,7 +896,9 @@ const apps = [
       { v: '5.15.0', text: 'The list of Audible titles downloads chosen titles and asks before large changes' },
       { v: '5.16.0', text: 'File integrity tells a retagged file from a damaged one by a checksum of the sound alone, can read the whole library in one go, opens with a one-line summary, and lists cloud copies that differ' },
       { v: '5.17.0', text: 'File integrity also checks every external drive plugged in and compares copies of the same file across drives, so a backup that no longer matches is found' },
-      { v: '5.18.0', text: 'A built-in guide in the Help menu shows each window with numbered marks explaining what every part does' }
+      { v: '5.18.0', text: 'A built-in guide in the Help menu shows each window with numbered marks explaining what every part does' },
+      { v: '5.18.1', text: 'The Quality Audit report has a page for each group and a search; books on your drives can be added to your own titles from it, file tags must match the library exactly, and covers too small for a car stereo are listed' }
+      { v: '5.19.0', text: 'Unlocked audiobooks keep the title in the album only, without Audible\'s "Audiobook" genre, and carry Apple\'s audiobook marker; the Quality Audit lists and fixes older files that don\'t' },
     ],
     tech: 'SwiftData · CloudKit · App Intents · Core Spotlight · Foundation Models · Visual Intelligence · Vision · AudibleKit · audible-cli · OverDrive catalogue API · IDrive e2 · iTunes Search API · NavigationSplitView · GenreMapResolver · BackupService',
     screenshots: {
@@ -1280,7 +1284,8 @@ const apps = [
       { v: '1.7.0', text: 'Each cloud bucket opens in its own window to browse like Finder, search, download and upload, with a built-in guide to every window' },
       { v: '1.7.0', text: 'Audiobook Sync keeps one folder per bucket on each local copy and shows only the buckets you have chosen' },
       { v: '1.8.0', text: 'Audiobook Sync finds books kept both as MP3 parts and as an M4B and clears out the MP3 parts once the running times agree' },
-      { v: '1.8.0', text: 'Bucket windows can delete selected files and folders, after a confirmation' }
+      { v: '1.8.0', text: 'Bucket windows can delete selected files and folders, after a confirmation' },
+      { v: '1.8.1', text: 'WaveSmith Reports shows each upload from the Python version of WaveSmith, with any problems, and carries out deletes its key may not do, after asking; the checksum summary says whether a whole file or only its sound differs' }
     ],
     tech: 'File Provider (replicated extension) · S3 API with SigV4 signing · URLSession downloads · MenuBarExtra · SMAppService · Keychain · App Groups · Swift 6',
     screenshots: {
