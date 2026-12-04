@@ -1,573 +1,568 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ruediger's Apps</title>
+  <script>
+    // The theme before first paint, so a saved choice never flashes the other one.
+    try { const t = localStorage.getItem('appearance'); if (t === 'light' || t === 'auto' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <style>
+    /* ShelfSpoken's design (ShelfSpoken/Design/ShelfSpoken Design.html and the app's SidebarColors /
+       SidebarType, read 2026-12-04). Dark is the reference look and the default.
+       Every colour lives in the :root blocks below (the dark one is repeated for Auto). */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #f5f5f7;
-      --card-bg: #ffffff;
-      --text: #1d1d1f;
-      --subtext: #6e6e73;
-      --accent: #0071e3;
-      --border: rgba(0,0,0,0.08);
-      --shadow: 0 2px 16px rgba(0,0,0,0.08);
-      --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
-      --modal-bg: rgba(0,0,0,0.45);
-      --radius: 18px;
+      color-scheme: light;
+      --bg: #eceae6;        /* page behind everything */
+      --page: #ffffff;      /* cards, sheets */
+      --win: #f6f5f3;       /* window body: modal header, empty states */
+      --side: #ecebe8;      /* sidebar, segmented well, buttons */
+      --seg-on: #ffffff;    /* chosen segment */
+      --line: #dedbd5;      /* hairlines, card borders */
+      --line2: #c9c5bd;     /* stronger borders, sidebar rule */
+      --ink: #1d1d1f;
+      --dim: #86868b;
+      --green: #34a853;
+      --blue: #1f7aec;
+      --violet: #8a5cc4;
+      --amber: #e58c17;
+      --red: #e0352b;
+      --slate: #4a73a3;
+      --chip: #e3eefc;
+      --chipink: #1f6fd6;
+      --chosen: rgba(31,122,236,.14);
+      --green-tint: rgba(52,168,83,.12);
+      --cardshadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+      --hovershadow: 0 2px 6px rgba(0,0,0,.10), 0 14px 32px rgba(0,0,0,.10);
+      --scrim: rgba(0,0,0,.25);
+      --f-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       --icon-radius: 22.37%; /* Apple's icon corner radius */
     }
 
+    /* Dark is the default (data-theme="dark" on <html>); the switch in the header picks
+       Dark, Light or Auto (follows the system) and remembers it in localStorage. */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111214;
+      --page: #1a1b1e;
+      --win: #1e1f22;
+      --side: #26272b;
+      --seg-on: #45474d;
+      --line: #34363b;
+      --line2: #45474d;
+      --ink: #f2f2f4;
+      --dim: #9a9aa0;
+      --green: #32d74b;
+      --blue: #3d8ff5;
+      --violet: #b18cf0;
+      --amber: #ff9f0a;
+      --red: #ff453a;
+      --chip: #1f3350;
+      --chipink: #8cbcff;
+      --chosen: rgba(61,143,245,.14);
+      --green-tint: rgba(50,215,75,.14);
+      --cardshadow: none;
+      --hovershadow: none;
+      --scrim: rgba(0,0,0,.6);
+    }
+
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1c1c1e;
-        --card-bg: #2c2c2e;
-        --text: #f5f5f7;
-        --subtext: #98989d;
-        --border: rgba(255,255,255,0.08);
-        --shadow: 0 2px 16px rgba(0,0,0,0.4);
-        --shadow-hover: 0 8px 32px rgba(0,0,0,0.5);
-        --modal-bg: rgba(0,0,0,0.65);
+      :root[data-theme="auto"] {
+        color-scheme: dark;
+        --bg: #111214;
+        --page: #1a1b1e;
+        --win: #1e1f22;
+        --side: #26272b;
+        --seg-on: #45474d;
+        --line: #34363b;
+        --line2: #45474d;
+        --ink: #f2f2f4;
+        --dim: #9a9aa0;
+        --green: #32d74b;
+        --blue: #3d8ff5;
+        --violet: #b18cf0;
+        --amber: #ff9f0a;
+        --red: #ff453a;
+        --chip: #1f3350;
+        --chipink: #8cbcff;
+        --chosen: rgba(61,143,245,.14);
+        --green-tint: rgba(50,215,75,.14);
+        --cardshadow: none;
+        --hovershadow: none;
+        --scrim: rgba(0,0,0,.6);
       }
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font: 15px/1.6 var(--f-ui);
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      text-align: center;
-      padding: 64px 24px 40px;
-    }
+    /* SF Symbols stand-ins: line glyphs at the text's weight, coloured by role. */
+    .gl { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7;
+          stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.125em; }
+    .badge .gl { stroke-width: 2.4; }
 
+    /* A place badge: a filled rounded square with a white glyph (Personal Titles' "P"). */
+    .badge { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center;
+             color: #fff; font-size: 12px; flex: none; }
+    .c-audio { background: var(--green); }
+    .c-finance { background: var(--blue); }
+    .c-home { background: var(--amber); }
+    .c-networking { background: var(--slate); }
+    .c-health { background: var(--violet); }
+
+    /* ── Layout: the sidebar and the page, as in ShelfSpoken's main window ── */
+    .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+
+    .side {
+      background: var(--side);
+      border-right: 1px solid var(--line);
+      font-size: 13.5px;
+      position: sticky; top: 0; align-self: start;
+      height: 100vh; overflow-y: auto;
+      padding: 14px 0 12px;
+    }
+    .side .label { font: 600 10.5px var(--f-ui); letter-spacing: .1em; text-transform: uppercase;
+                   color: var(--dim); padding: 10px 22px 4px; }
+    .side .sep { height: 1px; background: var(--line); margin: 10px 14px; }
+    .place {
+      display: flex; align-items: center; gap: 9px;
+      padding: 7px 14px; margin: 1px 8px; border-radius: 7px;
+      color: var(--ink); text-decoration: none; font-weight: 600;
+    }
+    .place:hover { background: color-mix(in srgb, var(--line) 55%, transparent); }
+    .place.on { background: var(--chosen); }
+    .place .n { margin-left: auto; font-weight: 400; color: var(--dim); font-size: 12px;
+                font-variant-numeric: tabular-nums; }
+    .side .note { color: var(--dim); font-size: 12px; line-height: 1.5; padding: 4px 22px; }
+
+    main { min-width: 0; padding: 0 0 40px; }
+
+    header { padding: 48px 32px 8px; max-width: 1180px; margin: 0 auto; }
     header h1 {
-      font-size: 48px;
+      font-family: var(--f-display);
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
+      letter-spacing: -.015em;
+      line-height: 1.05;
     }
+    header p { margin-top: 12px; font-size: 18px; color: var(--dim); }
+    .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .appearance { margin-top: 10px; margin-bottom: 0; }
 
-    header p {
-      margin-top: 10px;
-      font-size: 18px;
-      color: var(--subtext);
-    }
-
+    .category { max-width: 1180px; margin: 0 auto; padding: 0 32px; scroll-margin-top: 16px; }
     .category-label {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--subtext);
-      padding: 0 24px;
-      max-width: 1200px;
-      margin: 40px auto 14px;
+      display: flex; align-items: center; gap: 10px;
+      margin: 44px 0 14px;
+      font: 700 21px var(--f-display);
+      letter-spacing: -.01em;
     }
+    .category-label .n { font: 400 14px var(--f-ui); color: var(--dim); font-variant-numeric: tabular-nums; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-      padding: 0 24px;
-      max-width: 1200px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
     }
 
     .card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      padding: 24px;
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--cardshadow);
+      padding: 18px;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       user-select: none;
     }
+    .card:hover { border-color: var(--line2); box-shadow: var(--hovershadow); transform: translateY(-2px); }
+    .card:active { transform: translateY(0); }
+    .card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .card:active {
-      transform: translateY(-1px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .card-top { display: flex; align-items: center; gap: 14px; }
 
     .icon-wrap {
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
+      width: 60px; height: 60px; flex-shrink: 0;
       border-radius: var(--icon-radius);
       overflow: hidden;
-      background: var(--border);
+      background: var(--win);
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
     }
-
-    .icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .icon-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .icon-placeholder {
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
+      width: 60px; height: 60px; flex-shrink: 0;
       border-radius: var(--icon-radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
     }
 
-    .card-meta h2 {
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+    .card-meta h2 { flex-basis: 100%; font-size: 16px; font-weight: 650; line-height: 1.25; letter-spacing: -.005em; }
 
     .platform-tag {
       display: inline-block;
-      margin-top: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(0,113,227,0.1);
-      border-radius: 4px;
-      padding: 2px 7px;
+      font-size: 11.5px; font-weight: 500; line-height: 1.5;
+      color: var(--chipink); background: var(--chip);
+      border-radius: 6px; padding: 1px 8px;
     }
-
     .version-tag {
       display: inline-block;
-      margin-top: 3px;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px; font-weight: 500; line-height: 1.5;
       font-variant-numeric: tabular-nums;
-      color: var(--subtext);
-      background: var(--border);
-      border-radius: 4px;
-      padding: 2px 7px;
+      color: var(--dim);
+      border: 1px solid var(--line2);
+      border-radius: 99px; padding: 0 8px;
     }
 
-    .card-desc {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--subtext);
-      flex: 1;
-    }
+    .card-desc { font-size: 13.5px; line-height: 1.5; color: var(--dim); flex: 1; }
 
     .card-cta {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      font-size: 13px; font-weight: 600; color: var(--blue);
+      display: inline-flex; align-items: center; gap: 4px;
     }
+    .card-cta .gl { font-size: 11px; stroke-width: 2.2; transition: transform .15s ease; }
+    .card:hover .card-cta .gl { transform: translateX(2px); }
 
     footer {
-      text-align: center;
-      padding: 60px 24px 40px;
-      font-size: 13px;
-      color: var(--subtext);
+      max-width: 1180px; margin: 56px auto 0; padding: 18px 32px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--dim);
     }
 
-    /* ── Modal ── */
+    /* ── Modal: ShelfSpoken's details sheet ── */
     .overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--modal-bg);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      position: fixed; inset: 0;
+      background: var(--scrim);
+      display: flex; align-items: flex-end; justify-content: center;
       z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s ease;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-
-    .overlay.open {
-      opacity: 1;
-      pointer-events: all;
-    }
+    .overlay.open { opacity: 1; pointer-events: all; }
 
     .modal {
-      background: var(--card-bg);
-      width: 100%;
-      max-width: 760px;
-      max-height: 88vh;
-      border-radius: 24px 24px 0 0;
+      background: var(--page);
+      border: 1px solid var(--line2);
+      border-bottom: none;
+      width: 100%; max-width: 820px; max-height: 88vh;
+      border-radius: 14px 14px 0 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
       overflow-y: auto;
       transform: translateY(40px);
-      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform .3s cubic-bezier(.32,.72,0,1);
       scrollbar-width: thin;
     }
+    .overlay.open .modal { transform: translateY(0); }
 
-    .overlay.open .modal {
-      transform: translateY(0);
-    }
-
-    .modal-handle {
-      width: 36px;
-      height: 5px;
-      background: var(--border);
-      border-radius: 3px;
-      margin: 12px auto 0;
-    }
+    .modal-handle { width: 36px; height: 5px; background: var(--line2); border-radius: 3px; margin: 10px auto 0; }
 
     .modal-close {
-      position: sticky;
-      top: 0;
-      display: flex;
-      justify-content: flex-end;
-      padding: 12px 20px 0;
-      background: var(--card-bg);
-      z-index: 1;
+      position: sticky; top: 0; z-index: 1;
+      display: flex; justify-content: flex-end;
+      padding: 10px 16px 0;
+      background: var(--page);
     }
-
-    .modal-close button {
-      background: var(--border);
-      border: none;
+    .modal-close button, .lightbox-close {
+      appearance: none;
+      background: var(--side);
+      border: 1px solid var(--line);
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      font-size: 16px;
+      width: 28px; height: 28px;
+      font-size: 12px;
       cursor: pointer;
-      color: var(--subtext);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
+      color: var(--dim);
+      display: flex; align-items: center; justify-content: center;
+      transition: color .15s, border-color .15s;
     }
+    .modal-close button:hover { color: var(--ink); border-color: var(--line2); }
+    .modal-close .gl, .lightbox-close .gl { stroke-width: 2.2; }
 
-    .modal-close button:hover {
-      background: rgba(0,0,0,0.15);
-    }
+    .modal-body { padding: 0 28px 36px; }
 
-    .modal-body {
-      padding: 0 28px 40px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
+    .modal-header { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
 
     .modal-icon {
-      width: 88px;
-      height: 88px;
-      flex-shrink: 0;
+      width: 96px; height: 96px; flex-shrink: 0;
       border-radius: var(--icon-radius);
       overflow: hidden;
-      background: var(--border);
+      background: var(--win);
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
     }
-
-    .modal-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .modal-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .modal-icon-placeholder {
-      width: 88px;
-      height: 88px;
-      flex-shrink: 0;
+      width: 96px; height: 96px; flex-shrink: 0;
       border-radius: var(--icon-radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 46px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
     }
 
+    .modal-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .modal-title h2 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+      flex-basis: 100%;
+      font: 700 26px/1.15 var(--f-display);
+      letter-spacing: -.015em;
+      margin-bottom: 2px;
     }
+    .modal-title .platform-tag, .modal-title .version-tag { font-size: 12.5px; }
 
-    .modal-title .platform-tag,
-    .modal-title .version-tag {
-      font-size: 12px;
-      margin-top: 5px;
-    }
+    .modal-tagline { font-size: 17px; line-height: 1.45; color: var(--ink); margin-bottom: 22px; }
 
-    .modal-tagline {
-      font-size: 17px;
-      color: var(--subtext);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-
-    .modal-section {
-      margin-bottom: 24px;
-    }
-
+    /* A section: a small dim title over its content (ShelfSpoken's .panel h4). */
+    .modal-section { margin-bottom: 22px; }
     .modal-section h3 {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      font: 600 12px var(--f-ui);
+      letter-spacing: .08em;
       text-transform: uppercase;
-      color: var(--subtext);
+      color: var(--dim);
       margin-bottom: 10px;
     }
+    .modal-section p { font-size: 14.5px; line-height: 1.6; color: var(--ink); max-width: 72ch; }
+    .modal-section p + p { margin-top: 10px; }
 
-    .modal-section p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text);
+    /* Features: one bordered panel per version, rows split by hairlines, like the Maintenance list. */
+    .features-note { font-size: 13px; color: var(--dim) !important; margin-bottom: 12px; }
+    .version-group {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--win);
+      padding: 10px 16px 6px;
     }
-
-    .feature-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .feature-list li {
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--text);
-      padding-left: 20px;
-      position: relative;
-    }
-
-    .feature-list li::before {
-      content: '✦';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 11px;
-      top: 3px;
-    }
-
-    .features-note {
-      font-size: 13px;
-      color: var(--subtext);
-      margin-bottom: 16px;
-    }
-
-    .version-group + .version-group {
-      margin-top: 20px;
-    }
-
+    .version-group + .version-group { margin-top: 12px; }
     .version-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+      padding-bottom: 6px;
+      font-size: 13px; font-weight: 650;
       font-variant-numeric: tabular-nums;
-      color: var(--text);
+      color: var(--dim);
     }
-
     .version-latest {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(0,113,227,0.1);
-      border-radius: 4px;
-      padding: 1px 6px;
+      font-size: 11px; font-weight: 600;
+      color: var(--green); background: var(--green-tint);
+      border-radius: 99px; padding: 1px 8px;
     }
+    .feature-list { list-style: none; }
+    .feature-list li {
+      display: flex; gap: 10px; align-items: baseline;
+      font-size: 14px; line-height: 1.5; color: var(--ink);
+      padding: 7px 0;
+      border-top: 1px solid var(--line);
+    }
+    .feature-list li .gl { color: var(--green); font-size: 12px; stroke-width: 2.2; transform: translateY(1px); }
 
     .no-screenshots {
-      background: var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      text-align: center;
-      font-size: 14px;
-      color: var(--subtext);
+      background: var(--win);
+      border: 1px dashed var(--line2);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 13.5px; color: var(--dim);
     }
+    .no-screenshots .gl { font-size: 16px; }
 
     .screenshot-strip {
-      display: flex;
-      gap: 12px;
+      display: flex; gap: 12px;
       overflow-x: auto;
       padding-bottom: 6px;
       scroll-snap-type: x proximity;
       -webkit-overflow-scrolling: touch;
     }
-
     .screenshot-strip img {
-      height: 380px;
-      width: auto;
-      max-width: 85vw;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      height: 380px; width: auto; max-width: 85vw;
+      border-radius: 10px;
+      border: 1px solid var(--line);
       display: block;
       cursor: zoom-in;
-      background: var(--border);
+      background: var(--win);
     }
 
-
-    /* ── Device tabs ── */
+    /* ── Device tabs: ShelfSpoken's segmented control ── */
     .device-tabs {
-      display: inline-flex;
-      gap: 2px;
-      padding: 3px;
+      display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 2px;
       margin-bottom: 14px;
-      background: var(--border);
-      border-radius: 10px;
+      background: var(--side);
+      border: 1px solid var(--line);
+      border-radius: 8px;
     }
     .device-tab {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--subtext);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 8px;
+      appearance: none; border: none; background: transparent;
+      color: var(--ink);
+      font: inherit; font-size: 13px; font-weight: 400;
+      padding: 3px 14px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background .15s;
     }
-    .device-tab:hover { color: var(--text); }
+    .device-tab:hover { background: color-mix(in srgb, var(--line) 60%, transparent); }
     .device-tab[aria-selected="true"] {
-      background: var(--card-bg);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      background: var(--seg-on);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,.12);
     }
-    .device-tab .count { font-weight: 400; opacity: 0.6; margin-left: 4px; }
+    .device-tab .count { font-weight: 400; color: var(--dim); margin-left: 5px; font-variant-numeric: tabular-nums; }
     .shot-fig { margin: 0; flex-shrink: 0; scroll-snap-align: start; }
-    .shot-fig figcaption {
-      font-size: 12px;
-      color: var(--subtext);
-      margin-top: 6px;
-      max-width: 85vw;
-    }
+    .shot-fig figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; max-width: 85vw; }
+
     .duo-note {
-      font-size: 15px;
-      line-height: 1.6;
-      background: rgba(0,113,227,0.08);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 10px 10px 0;
+      font-size: 14.5px; line-height: 1.6;
+      background: var(--chosen);
+      border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+      border-radius: 10px;
       padding: 12px 16px;
     }
     .device-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 24px 0;
-    }
-
-    @media (max-width: 600px) {
-      header h1 { font-size: 34px; }
-      .grid { grid-template-columns: 1fr; }
-      .modal { max-height: 92vh; border-radius: 20px 20px 0 0; }
-      .modal-body { padding: 0 20px 32px; }
-      .screenshot-strip img { height: 280px; }
-    }
+    hr.divider { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
 
     /* ── Lightbox ── */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.85);
+      display: flex; align-items: center; justify-content: center;
       z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s ease;
       padding: 40px;
     }
-
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-
+    .lightbox.open { opacity: 1; pointer-events: all; }
     .lightbox img {
-      max-width: 100%;
-      max-height: 100%;
+      max-width: 100%; max-height: 100%;
       border-radius: 10px;
-      box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+      box-shadow: 0 12px 48px rgba(0,0,0,.5);
       cursor: zoom-out;
     }
-
     .lightbox-close {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      background: rgba(255,255,255,0.12);
-      border: none;
-      border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      font-size: 18px;
-      cursor: pointer;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
+      position: fixed; top: 20px; right: 24px;
+      width: 34px; height: 34px; font-size: 14px;
+      background: rgba(38,39,43,.9); border-color: #45474d; color: #f2f2f4;
     }
+    .lightbox-close:hover { background: #45474d; }
 
-    .lightbox-close:hover {
-      background: rgba(255,255,255,0.24);
+    /* ── Phone and narrow windows: the sidebar becomes a strip of places above the page ── */
+    @media (max-width: 860px) {
+      .shell { display: block; }
+      .side {
+        position: sticky; top: 0; z-index: 10;
+        height: auto; overflow: visible;
+        border-right: none; border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+      }
+      .side .label { display: none; }
+      .places { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 8px; }
+      .places::-webkit-scrollbar { display: none; }
+      .place { flex: none; margin: 0 2px; padding: 6px 10px; font-size: 13px; }
+      header { padding: 28px 18px 4px; }
+      header p { font-size: 16px; }
+      .category { padding: 0 16px; scroll-margin-top: 64px; }
+      .category-label { margin: 32px 0 12px; font-size: 19px; }
+      .grid { grid-template-columns: 1fr; }
+      footer { padding: 16px 16px 0; }
+    }
+    @media (max-width: 600px) {
+      .modal { max-height: 92vh; }
+      .modal-body { padding: 0 18px 30px; }
+      .modal-header { gap: 16px; }
+      .modal-icon, .modal-icon-placeholder { width: 76px; height: 76px; }
+      .modal-icon-placeholder { font-size: 36px; }
+      .modal-title h2 { font-size: 22px; }
+      .screenshot-strip img { height: 280px; }
+      .lightbox { padding: 16px; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>Ruediger&rsquo;s Apps</h1>
-  <p>Native Swift apps for Mac, iPhone, iPhone Duo &amp; Apple Watch</p>
-</header>
+<!-- Line glyphs, drawn for this page in the manner of SF Symbols (round caps, one stroke weight). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-waveform" viewBox="0 0 24 24"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4M21 11.5v1"/></symbol>
+  <symbol id="g-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></symbol>
+  <symbol id="g-house" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11M5.5 9v11h13V9M10 20v-6h4v6"/></symbol>
+  <symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.4 7.5 9.7 4.4-1.3 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.5"/></symbol>
+  <symbol id="g-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.9C3 6.2 5.1 4 7.7 4c1.8 0 3.4 1 4.3 2.6C12.9 5 14.5 4 16.3 4 18.9 4 21 6.2 21 8.9c0 6.1-9 11.6-9 11.6z"/></symbol>
+  <symbol id="g-chevron" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="g-xmark" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="g-camera" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h3L9 4.5h6L16.5 7h3A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+</svg>
 
-<div class="category-label">Audiobook &amp; Audio</div>
-<div class="grid" id="grid-audio"></div>
+<div class="shell">
+  <nav class="side" aria-label="Categories">
+    <div class="label">Categories</div>
+    <div class="places">
+      <a class="place" href="#cat-audio"><span class="badge c-audio"><svg class="gl"><use href="#g-waveform"/></svg></span>Audiobook &amp; Audio<span class="n" data-count="audio"></span></a>
+      <a class="place" href="#cat-finance"><span class="badge c-finance"><svg class="gl"><use href="#g-card"/></svg></span>Finance &amp; Data<span class="n" data-count="finance"></span></a>
+      <a class="place" href="#cat-home"><span class="badge c-home"><svg class="gl"><use href="#g-house"/></svg></span>Home Automation &amp; Energy<span class="n" data-count="home"></span></a>
+      <a class="place" href="#cat-networking"><span class="badge c-networking"><svg class="gl"><use href="#g-shield"/></svg></span>Networking &amp; Privacy<span class="n" data-count="networking"></span></a>
+      <a class="place" href="#cat-health"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health<span class="n" data-count="health"></span></a>
+    </div>
+  </nav>
 
-<div class="category-label">Finance &amp; Data</div>
-<div class="grid" id="grid-finance"></div>
+  <main>
+    <header>
+      <div class="header-row">
+        <h1>Ruediger&rsquo;s Apps</h1>
+        <div class="device-tabs appearance" role="radiogroup" aria-label="Appearance">
+          <button class="device-tab" role="radio" data-theme-choice="dark">Dark</button>
+          <button class="device-tab" role="radio" data-theme-choice="light">Light</button>
+          <button class="device-tab" role="radio" data-theme-choice="auto">Auto</button>
+        </div>
+      </div>
+      <p>Native Swift apps for Mac, iPhone, iPhone Duo &amp; Apple Watch</p>
+    </header>
 
-<div class="category-label">Home Automation &amp; Energy</div>
-<div class="grid" id="grid-home"></div>
+    <section class="category" id="cat-audio">
+      <h2 class="category-label"><span class="badge c-audio"><svg class="gl"><use href="#g-waveform"/></svg></span>Audiobook &amp; Audio<span class="n" data-count="audio"></span></h2>
+      <div class="grid" id="grid-audio"></div>
+    </section>
 
-<div class="category-label">Networking &amp; Privacy</div>
-<div class="grid" id="grid-networking"></div>
+    <section class="category" id="cat-finance">
+      <h2 class="category-label"><span class="badge c-finance"><svg class="gl"><use href="#g-card"/></svg></span>Finance &amp; Data<span class="n" data-count="finance"></span></h2>
+      <div class="grid" id="grid-finance"></div>
+    </section>
 
-<div class="category-label">Health</div>
-<div class="grid" id="grid-health"></div>
+    <section class="category" id="cat-home">
+      <h2 class="category-label"><span class="badge c-home"><svg class="gl"><use href="#g-house"/></svg></span>Home Automation &amp; Energy<span class="n" data-count="home"></span></h2>
+      <div class="grid" id="grid-home"></div>
+    </section>
 
-<footer>
-  <p>All apps built with Swift &amp; SwiftUI &mdash; almost no external dependencies (Workouts uses MarkdownUI for its Guide tab).</p>
-</footer>
+    <section class="category" id="cat-networking">
+      <h2 class="category-label"><span class="badge c-networking"><svg class="gl"><use href="#g-shield"/></svg></span>Networking &amp; Privacy<span class="n" data-count="networking"></span></h2>
+      <div class="grid" id="grid-networking"></div>
+    </section>
+
+    <section class="category" id="cat-health">
+      <h2 class="category-label"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health<span class="n" data-count="health"></span></h2>
+      <div class="grid" id="grid-health"></div>
+    </section>
+
+    <footer>
+      <p>All apps built with Swift &amp; SwiftUI &mdash; almost no external dependencies (Workouts uses MarkdownUI for its Guide tab).</p>
+    </footer>
+  </main>
+</div>
 
 <!-- Modal -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
   <div class="modal" id="modal">
     <div class="modal-handle"></div>
     <div class="modal-close">
-      <button id="closeBtn" aria-label="Close">✕</button>
+      <button id="closeBtn" aria-label="Close"><svg class="gl"><use href="#g-xmark"/></svg></button>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
@@ -575,7 +570,7 @@
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-  <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close">✕</button>
+  <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close"><svg class="gl"><use href="#g-xmark"/></svg></button>
   <img id="lightboxImg" src="" alt="Screenshot, full size">
 </div>
 
@@ -1537,6 +1532,11 @@ const apps = [
   }
 ];
 
+// A line glyph from the sprite at the top of <body>.
+function glyph(name) {
+  return `<svg class="gl" aria-hidden="true"><use href="#g-${name}"/></svg>`;
+}
+
 // ── Versions ──
 // A feature's `v` is the version it arrived in: '5.7.0', 'Mac 2.2.0' where an app has
 // two products, or '' when it predates that app's version history.
@@ -1580,7 +1580,7 @@ function featuresByVersion(app) {
     const name = !p ? 'Before version tracking' : (p.track ? v : 'v' + v);
     return `<div class="version-group">
         <div class="version-head"><span>${name}</span>${isLatest(v) ? '<span class="version-latest">Latest</span>' : ''}</div>
-        <ul class="feature-list">${groups.get(v).map(t => `<li>${t}</li>`).join('')}</ul>
+        <ul class="feature-list">${groups.get(v).map(t => `<li>${glyph('check')}<span>${t}</span></li>`).join('')}</ul>
       </div>`;
   }).join('');
 }
@@ -1603,6 +1603,8 @@ function renderCards() {
     const card = document.createElement('div');
     card.className = 'card';
     card.setAttribute('data-index', index);
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
 
     const iconHTML = app.icon
       ? `<div class="icon-wrap"><img src="${app.icon}" alt="${app.name} icon" loading="lazy"></div>`
@@ -1618,10 +1620,11 @@ function renderCards() {
         </div>
       </div>
       <p class="card-desc">${app.tagline}</p>
-      <span class="card-cta">Learn more →</span>
+      <span class="card-cta">Learn more ${glyph('chevron')}</span>
     `;
 
     card.addEventListener('click', () => openModal(index));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(index); } });
     grid.appendChild(card);
   });
 }
@@ -1707,7 +1710,7 @@ function openModal(index) {
       ? `<div class="screenshot-strip">${list.map(src =>
           `<figure class="shot-fig"><img src="${src}" alt="${app.name} on ${devLabel[dev]}" loading="lazy" class="shot-thumb"><figcaption>${captionOf(src)}</figcaption></figure>`
         ).join('')}</div>`
-      : `<div class="no-screenshots"><p>📸 ${devLabel[dev]} screenshots coming soon</p></div>`;
+      : `<div class="no-screenshots">${glyph('camera')}<span>${devLabel[dev]} screenshots coming soon</span></div>`;
     panel.querySelectorAll('.shot-thumb').forEach(img => {
       img.addEventListener('click', () => openLightbox(img.getAttribute('src')));
     });
@@ -1757,6 +1760,57 @@ document.addEventListener('keydown', (e) => {
 });
 
 renderCards();
+
+// ── Appearance: Dark / Light / Auto ──
+const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
+function showTheme() {
+  const t = document.documentElement.dataset.theme;
+  themeButtons.forEach(b => b.setAttribute('aria-selected', b.dataset.themeChoice === t));
+}
+themeButtons.forEach(b => b.addEventListener('click', () => {
+  document.documentElement.dataset.theme = b.dataset.themeChoice;
+  try { localStorage.setItem('appearance', b.dataset.themeChoice); } catch (e) {}
+  showTheme();
+}));
+showTheme();
+
+// ── Sidebar: counts per category, and the row of the category in view ──
+document.querySelectorAll('[data-count]').forEach(el => {
+  el.textContent = apps.filter(a => !a.hidden && a.category === el.dataset.count).length;
+});
+const placeLinks = [...document.querySelectorAll('.place')];
+placeLinks.forEach(a => a.addEventListener('click', e => {
+  const target = document.querySelector(a.getAttribute('href'));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+let chosenPlace = '';
+function choosePlace(id) {
+  if (id === chosenPlace) return;
+  chosenPlace = id;
+  placeLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  // On a phone the places are one scrolling strip: keep the chosen one in it.
+  const on = placeLinks.find(a => a.classList.contains('on'));
+  const strip = on && on.parentElement;
+  if (strip && strip.scrollWidth > strip.clientWidth) {
+    strip.scrollTo({ left: on.offsetLeft - 8, behavior: 'smooth' });
+  }
+}
+// The chosen row is the last category whose heading has reached the top third of the window.
+const sections = [...document.querySelectorAll('.category')];
+let placeFrame = 0;
+function updatePlace() {
+  placeFrame = 0;
+  const line = innerHeight / 3;
+  let current = sections[0];
+  sections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) current = sec; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+  choosePlace(current.id);
+}
+addEventListener('scroll', () => { if (!placeFrame) placeFrame = requestAnimationFrame(updatePlace); }, { passive: true });
+addEventListener('resize', updatePlace);
+updatePlace();
 </script>
 </body>
 </html>
