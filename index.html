@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-appearance="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ruediger's Apps</title>
   <script>
     // The theme before first paint, so a saved choice never flashes the other one.
-    try { const t = localStorage.getItem('appearance'); if (t === 'light' || t === 'auto' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    try { const t = localStorage.getItem('appearance'); if (t === 'light' || t === 'auto' || t === 'dark') document.documentElement.dataset.appearance = t; } catch (e) {}
   </script>
   <style>
     /* ShelfSpoken's design (ShelfSpoken/Design/ShelfSpoken Design.html and the app's SidebarColors /
@@ -43,9 +43,9 @@
       --icon-radius: 22.37%; /* Apple's icon corner radius */
     }
 
-    /* Dark is the default (data-theme="dark" on <html>); the switch in the header picks
+    /* Dark is the default (data-appearance="dark" on <html>; not data-theme, which the artifact viewer sets itself); the switch in the header picks
        Dark, Light or Auto (follows the system) and remembers it in localStorage. */
-    :root[data-theme="dark"] {
+    :root[data-appearance="dark"] {
       color-scheme: dark;
       --bg: #111214;
       --page: #1a1b1e;
@@ -71,7 +71,7 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      :root[data-theme="auto"] {
+      :root[data-appearance="auto"] {
         color-scheme: dark;
         --bg: #111214;
         --page: #1a1b1e;
@@ -1764,11 +1764,11 @@ renderCards();
 // ── Appearance: Dark / Light / Auto ──
 const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
 function showTheme() {
-  const t = document.documentElement.dataset.theme;
+  const t = document.documentElement.dataset.appearance;
   themeButtons.forEach(b => b.setAttribute('aria-selected', b.dataset.themeChoice === t));
 }
 themeButtons.forEach(b => b.addEventListener('click', () => {
-  document.documentElement.dataset.theme = b.dataset.themeChoice;
+  document.documentElement.dataset.appearance = b.dataset.themeChoice;
   try { localStorage.setItem('appearance', b.dataset.themeChoice); } catch (e) {}
   showTheme();
 }));
