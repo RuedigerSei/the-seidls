@@ -586,14 +586,14 @@ const appVersions = {
   audiorec: [{ label: '', version: '1.3.1' }],
   wavesmith: [{ label: '', version: '3.6.0' }],
   bookplayer: [{ label: '', version: '3.1.2' }],
-  shelfspoken: [{ label: '', version: '6.0.0' }],
+  shelfspoken: [{ label: '', version: '6.1.1' }],
   enki: [{ label: 'Mac', version: '2.2.1' }, { label: 'iPhone', version: '1.1.0' }],
   enkibridge: [{ label: '', version: '1.1.0' }],
-  siftit: [{ label: '', version: '1.1.0' }],
-  vaulta: [{ label: '', version: '1.1.0' }],
+  siftit: [{ label: '', version: '1.2.0' }],
+  vaulta: [{ label: '', version: '1.2.0' }],
   eightsleep: [{ label: '', version: '1.1.0' }],
   sunkeeper: [{ label: '', version: '1.12.6' }],
-  wattsup: [{ label: '', version: '1.18.0' }],
+  wattsup: [{ label: '', version: '1.19.0' }],
   firewatch: [{ label: '', version: '1.1.0' }],
   e2drive: [{ label: '', version: '1.8.1' }],
   glucalyzer: [{ label: '', version: '2.0.0' }],
@@ -909,6 +909,12 @@ const apps = [
       { v: '6.0.0', text: 'Maintenance replaces the separate audit report: an Overview of the last audit, then pages grouped by the data they concern (Personal Titles, IDrive e2, Purchased Audible titles, Other local files) and Reports, with Quick Audit and Full Audit in the toolbar. Every fix asks first' },
       { v: '6.0.0', text: 'Settings is a place in the main window, its pages and search in the sidebar' },
       { v: '6.0.0', text: 'A No ASIN check finds books on your drives with no Audible number; Find on Audible shows each edition with its running time beside your copy’s, so the right one is picked' },
+      { v: '6.1.1', text: 'A download that can’t be unlocked because the purchased-titles folder is missing says why: a drive not plugged in, or a folder renamed or moved, with the folder it probably is now' },
+      { v: '6.1.0', text: 'Green List kept on cloud storage: everyone sharing the purchased Audible titles ticks the books they want in their own list, which is saved there and read back by the other person’s copy, with no files to export and send. Titles bought on an account no copy is signed in to can be added by hand' },
+      { v: '6.1.0', text: 'Backup to IDrive e2: compares each local folder with its bucket by name, size and checksum, and lists the uploads, renames, replaces and removals that would bring the backup into step. Nothing runs until you tick and confirm; removals are never ticked for you' },
+      { v: '6.1.0', text: 'Mirror to Local 2: makes a second drive the same as the master on request, listing every copy, rename, replace and removal first. Anything replaced or removed goes to the Trash' },
+      { v: '6.1.0', text: 'An IDrive e2 window under Tools: browse and search a bucket, download with a checksum check, upload without ever overwriting, delete after asking' },
+      { v: '6.1.0', text: 'MP3 bad blocks: the audit finds the blocks some car stereos play as a loud burst, confirmed by decoding, and repairs them in place without re-encoding, keeping the original until you let it go' },
       { v: '6.0.0', text: 'A Not tidy check lists purchased audiobook files not named and tagged the standard way, and tidies them without touching the audio' },
       { v: '6.0.0', text: 'A book whose title the same author used for other books keeps its subtitle in its file name and tags, so the books don’t collide' },
     ],
@@ -1040,6 +1046,7 @@ const apps = [
       { v: '1.1.0', text: 'Credit-card details are shared with Vaulta through an App Group, so each card is entered once' },
       { v: '1.1.0', text: 'Export your data to CSV into any folder you choose; a JSON backup can be exported and restored from Settings' },
       { v: '1.1.0', text: 'Runs on iPhone as well as Mac, and the wide transaction table scrolls sideways on iPhone Duo' },
+      { v: '1.2.0', text: 'When a bank replaces a card, the old number stays linked to the account, so charges and subscriptions on either number count as one account' },
       { v: '1.0', text: 'A built-in help guide walks through the app (Help → SiftIt Help)' }
     ],
     tech: 'SwiftUI · Multiplatform · Dynamic Programming · JSON persistence · App Group · XcodeGen',
@@ -1080,7 +1087,8 @@ const apps = [
       { v: '1.1.0', text: 'Reads service contracts as well as receipts, with a debug view showing exactly what was extracted' },
       { v: '1.1.0', text: 'Receipt PDFs and images are compressed on import with a before-and-after preview, skipping files that would not shrink' },
       { v: '1.1.0', text: 'Export and import the whole database from Settings; the warranty list has an inspector panel on Mac, and the share extension accepts plain text as well as files' },
-      { v: '1.1.0', text: 'iPhone Duo: inventory splits into list and detail on the unfolded display' }
+      { v: '1.1.0', text: 'iPhone Duo: inventory splits into list and detail on the unfolded display' },
+      { v: '1.2.0', text: 'The card list from SiftIt reaches the iPhone through iCloud, and a purchase made with a since-replaced card also shows the account\'s current card' }
     ],
     tech: 'SwiftData · CloudKit · Vision · FoundationModels · URLSession · Keychain · Mac Catalyst · Share Extension · XcodeGen',
     screenshots: {
@@ -1224,7 +1232,12 @@ const apps = [
       { v: '1.18.0', text: 'Cameras show a live stream or a fresh snapshot every 10 seconds, with the picture\'s age, battery and online status' },
       { v: '1.18.0', text: 'Scene buttons work as switches: on when the scene is off, off when it is on' },
       { v: '1.18.0', text: 'The dashboard picks up new devices without a relaunch and places them in a free spot; its settings are grouped into searchable pages' },
-      { v: '1.18.0', text: 'Smart-plug power and the heating and cooling load on the Energy tab and the dashboard' }
+      { v: '1.18.0', text: 'Smart-plug power and the heating and cooling load on the Energy tab and the dashboard' },
+      { v: '1.19.0', text: 'Today\'s heating and cooling minutes beside its energy use' },
+      { v: '1.19.0', text: 'Furnace and A/C minutes per billing period against the same days a year before, in minutes and percent' },
+      { v: '1.19.0', text: 'A split of each period\'s furnace change into what the weather did and what the space heaters saved, in minutes and gas dollars' },
+      { v: '1.19.0', text: 'Light presets, theater moods and tile order kept in iCloud for each kind of device, and the net-metering settings shared by all of them' },
+      { v: '1.19.0', text: 'The receiver stays reachable at its last known address when its network name stops resolving' }
     ],
     tech: 'HomeKit · NSUbiquitousKeyValueStore · WeatherKit · EventKit · MapKit · AVSpeechSynthesizer · Swift Charts · NWConnection · ActivityKit · Mac Catalyst',
     screenshots: {
