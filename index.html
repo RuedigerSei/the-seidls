@@ -924,8 +924,11 @@ const apps = [
         'screenshots/shelfspoken/shelfspoken-ask-library.jpg',
         'screenshots/shelfspoken/shelfspoken-audible-search.png'
       ],
-      iphone: [],
-      duo: [],
+      iphone: [
+        'screenshots/shelfspoken/01-library-covers-ratings-and-status.png',
+        'screenshots/shelfspoken/02-series-outline-what-you-have.png'
+      ],
+      duo: ['screenshots/shelfspoken/01-library-outer-display.png', 'screenshots/shelfspoken/02-library-grid-inner-display.png'],
       watch: []
     }
   },
@@ -944,7 +947,7 @@ const apps = [
     icon: 'icons/enki.jpg',
     tagline: 'AI book summaries, character lists, text-to-speech and transcription, plus chat with your own local AI',
     summary: 'Enki is a suite of AI reading and audio tools, in two apps. EnkiMac, for the Mac, holds BookRole, Orvox and Chat. BookRole reads an ebook chapter by chapter, using your own local AI server to write a running summary, then sends that summary to Anthropic\'s Claude (with your own account) to build a full character list. It can also write Pop-Sci summaries or a 50% abbreviation that keeps the author\'s reasoning and examples. Orvox turns text into a chaptered, narrated audiobook and transcribes spoken audio back to text, both with a local on-device AI voice. Every book it narrates also gets a reflowed EPUB and a read-along file timing each sentence, and Sync Audio/Text makes the same pair for an audiobook you already have by listening to it on the Mac, so VocalTome can highlight each sentence as it is spoken. Enki for iPhone is a chat client for the same local AI, hosted on your own network by EnkiBridge, with a Live Activity that shows generation progress on the Lock Screen and Dynamic Island. Everything stays local except the character-list step, which needs a Claude account.',
-    duo: 'Unfolded, your saved servers become a permanent pane beside the conversation, so switching server changes the chat next to it instead of covering it with a sheet. Chat text and the compose bar keep a comfortable reading width when the sidebar is collapsed.',
+    duo: 'Unfolded or closed, the conversation uses the whole width of the display, and the saved servers open as a sheet from the server button.',
     features: [
       { v: 'Mac 0.1', text: 'BookRole reads an EPUB or text file and writes a chapter-by-chapter summary of the story using your local AI server' },
       { v: 'Mac 0.1', text: 'From that summary, a full character list is built using Anthropic\'s Claude — this one step needs your own Claude account and API key, unlike everything else in Enki, which stays on your local network' },
@@ -982,8 +985,11 @@ const apps = [
         'screenshots/enki/enki-bookrole-character-list.png',
         'screenshots/enki/enki-orvox-tts.png'
       ],
-      iphone: [],
-      duo: [],
+      iphone: [
+        'screenshots/enki/01-chat-with-a-local-model.png',
+        'screenshots/enki/02-connect-saved-servers.png'
+      ],
+      duo: ['screenshots/enki/01-chat-with-markdown-replies-outer-display.png', 'screenshots/enki/02-full-width-chat-inner-display.png'],
       watch: []
     }
   },
@@ -1010,7 +1016,7 @@ const apps = [
     ],
     tech: 'MenuBarExtra · Process · SMAppService · mlx-vlm · OpenAI-compatible HTTP API',
     screenshots: {
-      mac: [],
+      mac: ['screenshots/enkibridge/01-menu-bar-panel-server-running.png'],
       iphone: [],
       duo: [],
       watch: []
@@ -1089,7 +1095,7 @@ const apps = [
     screenshots: {
       mac: [],
       iphone: [],
-      duo: [],
+      duo: ['screenshots/vaulta/01-warranties-outer-display.png', 'screenshots/vaulta/02-warranty-beside-its-detail-inner-display.png'],
       watch: []
     }
   },
@@ -1237,12 +1243,12 @@ const apps = [
     ],
     tech: 'HomeKit · NSUbiquitousKeyValueStore · WeatherKit · EventKit · MapKit · AVSpeechSynthesizer · Swift Charts · NWConnection · ActivityKit · Mac Catalyst',
     screenshots: {
-      mac: [],
+      mac: ['screenshots/wattsup/01-dashboard-energy-cameras-home-and-calendar.png'],
       iphone: [
         'screenshots/wattsup/wattsuphome-iphone-theater-tab.png',
         'screenshots/wattsup/wattsuphome-energy-tab.png'
       ],
-      duo: [],
+      duo: ['screenshots/wattsup/01-energy-outer-display.png', 'screenshots/wattsup/02-energy-and-morning-brief-inner-display.png', 'screenshots/wattsup/03-theater-outer-display.png'],
       watch: []
     }
   },
@@ -1366,7 +1372,7 @@ const apps = [
         'screenshots/glucalyzer/settings.png',
         'screenshots/glucalyzer/advanced-settings.png'
       ],
-      duo: [],
+      duo: ['screenshots/glucalyzer/01-day-chart-outer-display.png', 'screenshots/glucalyzer/02-day-chart-inner-display.png'],
       watch: []
     }
   },
@@ -1403,7 +1409,7 @@ const apps = [
     ],
     tech: 'SwiftData · CloudKit · HealthKit · Swift Charts · LOINC · Universal App',
     screenshots: {
-      mac: [],
+      mac: ['screenshots/biometric/01-top-lipids-triglycerides-history.png'],
       iphone: [
         'screenshots/biometric/01-dashboard-by-category.png',
         'screenshots/biometric/02-lipids-expanded-with-range-chips.png',
@@ -1471,7 +1477,7 @@ const apps = [
       mac: [],
       iphone: [
         'screenshots/workouts/01-history-calendar-runs-and-lifts.png',
-        'screenshots/workouts/06-lift-detail-weekly-sets-and-1rm-with-pr.png',
+        'screenshots/workouts/06-lift-detail-1rm-chart-with-pr-line.png',
         'screenshots/workouts/02-log-tab-suggested-weights.png',
         'screenshots/workouts/03-lift-prep-with-streak-and-suggested-weight.png',
         'screenshots/workouts/04-logging-ring-warmup-ladder.png',
@@ -1524,7 +1530,11 @@ const apps = [
     tech: 'watchOS · WidgetKit complications · UserNotifications · WKExtendedRuntimeSession (smart alarms) · HealthKit · WeatherKit · Core Location · WatchConnectivity · iCloud key-value store · SwiftUI · Swift 6',
     screenshots: {
       mac: [],
-      iphone: [],
+      iphone: [
+        'screenshots/nagnag/01-nag-list-next-nag-on-top.png',
+        'screenshots/nagnag/02-battery-nag-levels-and-check-alarms.png',
+        'screenshots/nagnag/03-new-nag-times-alarm-and-repeat.png'
+      ],
       watch: [
         'screenshots/nagnag/01-steps-complication-on-the-gmt-face.png'
       ]
