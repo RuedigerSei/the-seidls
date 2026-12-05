@@ -578,10 +578,10 @@
 // BEGIN GENERATED VERSIONS
 // build_site.py rewrites this block from each project's MARKETING_VERSION. Do not edit it.
 const appVersions = {
-  audiorec: [{ label: '', version: '1.3.1' }],
-  wavesmith: [{ label: '', version: '3.6.0' }],
+  audiorec: [{ label: '', version: '1.3.2' }],
+  wavesmith: [{ label: '', version: '3.6.1' }],
   bookplayer: [{ label: '', version: '3.1.2' }],
-  shelfspoken: [{ label: '', version: '6.1.1' }],
+  shelfspoken: [{ label: '', version: '6.1.2' }],
   enki: [{ label: 'Mac', version: '2.2.1' }, { label: 'iPhone', version: '1.1.0' }],
   enkibridge: [{ label: '', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.2.0' }],
@@ -629,7 +629,8 @@ const apps = [
       { v: '1.3.0', text: 'Named Reel2Reel throughout the Mac: Finder, the Dock, the menu bar and the setup guides' },
       { v: '1.3.0', text: 'The About window shows the real version and follows the Dark / Light theme' },
       { v: '1.3.0', text: 'Preferences fits inside the window, with the version and Close always in view' },
-      { v: '1.3.1', text: 'Search Audible asks Audible’s public catalogue directly, with no account or extra tools needed' }
+      { v: '1.3.1', text: 'Search Audible asks Audible’s public catalogue directly, with no account or extra tools needed' },
+      { v: '1.3.2', text: 'Signs in to Audible as the current Audible for iPhone app, so downloads Audible had started refusing come through again after signing in once more' }
     ],
     tech: 'AVFoundation · AVAudioEngine · ExtAudioFile · AVAssetExportSession · CGEvent · ApplicationServices · IOKit · AudibleKit',
     screenshots: {
@@ -731,6 +732,7 @@ const apps = [
       { v: '3.5.3', text: 'The Python version\'s Upload replaces a book stored under an untidy name with a tidy copy, compares files another tool uploaded in other-sized pieces, and leaves a report on IDrive e2 for E2Drive after every upload; every edit, rename and new file is logged with before and after' },
       { v: '3.5.2', text: 'The Python version\'s Clean-up mode, off by default, is the only time a smaller copy may replace a larger one in the cloud or among the unlocked originals' },
       { v: '3.5.2', text: 'The Python version\'s file integrity check also keeps a checksum of the sound alone, so retagged files are told apart from damaged ones, can read the whole library in one go, opens with a one-line summary, and compares more cloud copies, wherever they are filed' },
+      { v: '3.6.1', text: 'Signs in to Audible as the current Audible for iPhone app, so downloads Audible had started refusing come through again after signing in once more' },
       { v: '3.6.0', text: 'An unlocked or tidied audiobook keeps the book\'s title in the album only, without Audible\'s "Audiobook" genre, and carries Apple\'s audiobook marker, so players show the book by its album and a car shows the chapter title instead' },
     ],
     tech: 'AVFoundation · AVAssetReader/Writer · AVAssetExportSession · ffmpeg · audible-cli · AudibleKit',
@@ -904,6 +906,8 @@ const apps = [
       { v: '6.0.0', text: 'Maintenance replaces the separate audit report: an Overview of the last audit, then pages grouped by the data they concern (Personal Titles, IDrive e2, Purchased Audible titles, Other local files) and Reports, with Quick Audit and Full Audit in the toolbar. Every fix asks first' },
       { v: '6.0.0', text: 'Settings is a place in the main window, its pages and search in the sidebar' },
       { v: '6.0.0', text: 'A No ASIN check finds books on your drives with no Audible number; Find on Audible shows each edition with its running time beside your copy’s, so the right one is picked' },
+      { v: '6.1.2', text: 'Signs in to Audible as the current Audible for iPhone app, so downloads Audible had started refusing come through again after signing in once more' },
+      { v: '6.1.2', text: 'iPhone: a book’s page shows the book itself, with its facts as plain lines, the status as chips, one row of stars, the whole summary and the chapters' },
       { v: '6.1.1', text: 'A download that can’t be unlocked because the purchased-titles folder is missing says why: a drive not plugged in, or a folder renamed or moved, with the folder it probably is now' },
       { v: '6.1.0', text: 'Green List kept on cloud storage: everyone sharing the purchased Audible titles ticks the books they want in their own list, which is saved there and read back by the other person’s copy, with no files to export and send. Titles bought on an account no copy is signed in to can be added by hand' },
       { v: '6.1.0', text: 'Backup to IDrive e2: compares each local folder with its bucket by name, size and checksum, and lists the uploads, renames, replaces and removals that would bring the backup into step. Nothing runs until you tick and confirm; removals are never ticked for you' },
