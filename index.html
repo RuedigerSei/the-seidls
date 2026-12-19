@@ -1580,6 +1580,9 @@ const apps = [
     tagline: 'Recurring reminders that live on your wrist and keep nagging until you answer, plus a steps complication for the watch face.',
     summary: 'A watch-first reminder app for the things that slip.</p><p>NagNag puts a steps count on your watch face and nags you about the small recurring things: charge the watch, go for a run, get your steps in, hit the gym, drink some water, and anything else you add. Each nag can repeat a few minutes apart until you answer it, and the ones that matter can ring like an alarm.</p><p><strong>BUILT-IN NAGS</strong><br>Battery reminds you to charge before the watch runs low, with morning and evening checks. Run only nags when your last run was too long ago, and skips itself when Apple Weather says it is raining. Steps tells you where you stand for the day. Gym and Hydrate keep the habits going.</p><p><strong>YOUR OWN NAGS</strong><br>Daily, on chosen weekdays, monthly by date or by weekday (the first Monday, the last Friday), several times a day, or once as a one-time alarm. Tap Done when you got to it early and the next alert is skipped.</p><p><strong>QUIET HOURS</strong><br>Nothing alerts at night; anything due then comes in the morning instead. A nag that went off while the watch was on its charger comes again once it is off.</p><p><strong>ONE LIST, TWO DEVICES</strong><br>Edit the list on the watch or the iPhone and the other follows. The watch does all the nagging, so nothing ever alerts twice, and the iPhone keeps the list in iCloud so it survives a reinstall.',
     features: [
+      { v: '1.4.0', text: 'While the watch is on its charger, its nags come on the iPhone, and the ones with Alarm on ring there as a real alarm' },
+      { v: '1.4.0', text: 'Running snoozes sit on top of the watch list, counting down to when they come back' },
+      { v: '1.4.0', text: 'A nag added or changed on the iPhone reaches the watch right away' },
       { v: '1.4.0', text: 'The nag list is kept in iCloud from the iPhone, so a reinstall or a new iPhone gets it back and passes it on to the watch' },
       { v: '1.4.0', text: 'A snoozed nag comes back like the nag itself, repeating until answered' },
       { v: '1.4.0', text: 'The Battery nag turns red once the level is at or below the point where it starts nagging' },
@@ -1594,7 +1597,7 @@ const apps = [
       { v: '1.0.0', text: 'Built-in Battery, Run, Steps, Gym and Hydrate nags, plus your own: daily, weekly, monthly or once, at several times a day' },
       { v: '1.0.0', text: 'Repeat until answered: follow-ups a few minutes apart, and one list you can edit on the watch or the iPhone' }
     ],
-    tech: 'watchOS · WidgetKit complications · UserNotifications · WKExtendedRuntimeSession (smart alarms) · HealthKit · WeatherKit · Core Location · WatchConnectivity · iCloud key-value store · SwiftUI · Swift 6',
+    tech: 'watchOS · WidgetKit complications · UserNotifications · WKExtendedRuntimeSession (smart alarms) · AlarmKit · HealthKit · WeatherKit · Core Location · WatchConnectivity · iCloud key-value store · SwiftUI · Swift 6',
     screenshots: {
       mac: [],
       iphone: [
