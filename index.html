@@ -591,6 +591,7 @@ const appVersions = {
   wattsup: [{ label: '', version: '1.25.0' }],
   firewatch: [{ label: '', version: '1.1.0' }],
   e2drive: [{ label: '', version: '1.8.2' }],
+  argus: [{ label: '', version: '1.0.0' }],
   glucalyzer: [{ label: '', version: '2.0.0' }],
   biometric: [{ label: '', version: '1.1.3' }],
   workouts: [{ label: '', version: '2.5.1' }],
@@ -1394,6 +1395,31 @@ const apps = [
       { v: '1.8.1', text: 'WaveSmith Reports shows each upload from the Python version of WaveSmith, with any problems, and carries out deletes its key may not do, after asking; the checksum summary says whether a whole file or only its sound differs' }
     ],
     tech: 'File Provider (replicated extension) · S3 API with SigV4 signing · URLSession downloads · MenuBarExtra · SMAppService · Keychain · App Groups · Swift 6',
+    screenshots: {
+      mac: [],
+      iphone: [],
+      duo: [],
+      watch: []
+    }
+  },
+  {
+    id: 'argus',
+    category: 'networking',
+    name: 'Argus',
+    platform: 'macOS',
+    devices: ['mac'],
+    icon: 'icons/argus.png',
+    tagline: 'Which app on your Mac talks to which server, logged quietly around the clock',
+    summary: 'Argus, named after the hundred-eyed watchman of Greek myth, keeps a log of every app on the Mac that reaches out to the internet and where it goes. Each line is one app and one destination, with when it was first and last seen and how often, not a flood of individual packets. Unlike a firewall it never blocks or asks for permission, so it can run on a Mac nobody is sitting at and still answer the question later: which app was it that talked to that address last night? It pairs with Firewacha, which shows that a device on the network reached a suspicious destination; Argus names the app on that Mac that did it.',
+    features: [
+      { v: '1.0.0', text: 'Records every outgoing connection the moment it opens, even ones that last a split second, and names the app behind it, including helpers and command-line tools working on an app\'s behalf' },
+      { v: '1.0.0', text: 'One line per app and destination, with first seen, last seen and a count, kept for 30 days' },
+      { v: '1.0.0', text: 'Allows all traffic and never asks or blocks, so it keeps recording unattended, after restarts and with its window closed' },
+      { v: '1.0.0', text: 'Shows the domain an app asked for, and under a bare address the company that runs its network' },
+      { v: '1.0.0', text: 'Filter by app, time window and text, and keep a watch list of addresses or domains that are marked whenever they turn up' },
+      { v: '1.0.0', text: 'Runs on macOS Sequoia and later, with the newer system look where it is available' }
+    ],
+    tech: 'Network Extension content filter (system extension) · NEFilterDataProvider · Code Signing Services audit-token lookup · ip-api.com · SwiftUI Table · Liquid Glass with Sequoia fallback · Swift 6',
     screenshots: {
       mac: [],
       iphone: [],
