@@ -118,6 +118,7 @@
     .c-home { background: var(--amber); }
     .c-networking { background: var(--slate); }
     .c-health { background: var(--violet); }
+    .c-notes { background: #3a5f8f; }
 
     /* ── Layout: the sidebar and the page, as in ShelfSpoken's main window ── */
     .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
@@ -495,6 +496,7 @@
   <symbol id="g-house" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11M5.5 9v11h13V9M10 20v-6h4v6"/></symbol>
   <symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.4 7.5 9.7 4.4-1.3 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.5"/></symbol>
   <symbol id="g-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.9C3 6.2 5.1 4 7.7 4c1.8 0 3.4 1 4.3 2.6C12.9 5 14.5 4 16.3 4 18.9 4 21 6.2 21 8.9c0 6.1-9 11.6-9 11.6z"/></symbol>
+  <symbol id="g-note" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
   <symbol id="g-chevron" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
   <symbol id="g-xmark" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
@@ -510,6 +512,7 @@
       <a class="place" href="#cat-home"><span class="badge c-home"><svg class="gl"><use href="#g-house"/></svg></span>Home Automation &amp; Energy<span class="n" data-count="home"></span></a>
       <a class="place" href="#cat-networking"><span class="badge c-networking"><svg class="gl"><use href="#g-shield"/></svg></span>Networking &amp; Privacy<span class="n" data-count="networking"></span></a>
       <a class="place" href="#cat-health"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health<span class="n" data-count="health"></span></a>
+      <a class="place" href="#cat-notes"><span class="badge c-notes"><svg class="gl"><use href="#g-note"/></svg></span>Notes &amp; Writing<span class="n" data-count="notes"></span></a>
     </div>
   </nav>
 
@@ -551,6 +554,11 @@
       <div class="grid" id="grid-health"></div>
     </section>
 
+    <section class="category" id="cat-notes">
+      <h2 class="category-label"><span class="badge c-notes"><svg class="gl"><use href="#g-note"/></svg></span>Notes &amp; Writing<span class="n" data-count="notes"></span></h2>
+      <div class="grid" id="grid-notes"></div>
+    </section>
+
     <footer>
       <p>All apps built with Swift &amp; SwiftUI &mdash; almost no external dependencies (Workouts uses MarkdownUI for its Guide tab).</p>
     </footer>
@@ -581,8 +589,8 @@ const appVersions = {
   audiorec: [{ label: '', version: '1.3.2' }],
   wavesmith: [{ label: '', version: '3.6.4' }],
   bookplayer: [{ label: '', version: '3.1.2' }],
-  shelfspoken: [{ label: '', version: '6.13.0' }],
-  enki: [{ label: 'Mac', version: '2.3.2' }, { label: 'iPhone', version: '1.1.0' }],
+  shelfspoken: [{ label: '', version: '6.14.0' }],
+  enki: [{ label: 'Mac', version: '2.3.3' }, { label: 'iPhone', version: '1.1.0' }],
   enkibridge: [{ label: '', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.2.0' }],
   vaulta: [{ label: '', version: '1.2.0' }],
@@ -592,11 +600,12 @@ const appVersions = {
   firewatch: [{ label: '', version: '1.1.1' }],
   e2drive: [{ label: '', version: '1.8.2' }],
   argus: [{ label: '', version: '2.0.0' }],
-  gdm: [{ label: '', version: '0.2.0' }],
+  gdm: [{ label: '', version: '0.2.1' }],
   glucalyzer: [{ label: '', version: '2.0.0' }],
   biometric: [{ label: '', version: '1.1.3' }],
   workouts: [{ label: '', version: '2.5.1' }],
-  nagnag: [{ label: '', version: '1.5.0' }]
+  nagnag: [{ label: '', version: '1.5.0' }],
+  note4note: [{ label: '', version: '0.4.0' }]
 };
 // END GENERATED VERSIONS
 
@@ -922,6 +931,7 @@ const apps = [
       { v: '6.6.0', text: 'The tag clean-up adds a missing or small cover, joins a book delivered in parts into one file, and turns an old-style chapter list into proper chapters, and says plainly what it can’t fix' },
       { v: '6.6.0', text: 'The folder clean-up fixes folders that differ only in capitals, moves PDFs and EPUBs with their book, and removes folders left holding only covers' },
       { v: '6.6.0', text: 'Books found on your drives but not yet in your titles can be added in bulk, or their files removed, and a library catalogue can supply details Audible doesn’t have' },
+      { v: '6.14.0', text: 'Any book can be played from its details, from where you stopped, with chapters, speed and bookmarks; with an EPUB the text follows the narrator, and a click on a name says who it is' },
       { v: '6.13.0', text: 'Checkout by chapter names the files after the chapters, so they sort in the book’s order, and can combine the first two chapters' },
       { v: '6.12.0', text: 'Chapter titles can be typed or pasted as a whole list and saved in the audiobook file and in the book’s chapter list' },
       { v: '6.11.1', text: 'A book checked out to the phone gets the chapter names its transcript found, in a single MP3 as well as an M4B' },
@@ -1021,6 +1031,7 @@ const apps = [
       { v: 'Mac 2.2.0', text: 'Extraction no longer needs the whole book: closer summaries and local per-chapter notes keep minor characters and correct misheard names' },
       { v: 'Mac 2.2.1', text: 'Character exports are named Author - Title - Characters and carry no em or en dashes' },
       { v: 'Mac 2.3.0', text: 'Takes read-along and character-list requests from the library app, and updates an existing character list to the new chapters' },
+      { v: 'Mac 2.3.3', text: 'Transcribed books get their full chapter titles as read by the narrator, found at each chapter mark in the recording' },
       { v: 'Mac 2.3.2', text: 'A transcript made for a book checked out to the phone hands its chapters back, so the audio file carries them too' },
       { v: 'Mac 2.3.1', text: 'Transcribed books take their chapter names from what the narrator says, such as Part 1, and track breaks inside running text no longer become chapters' }
     ],
@@ -1446,6 +1457,7 @@ const apps = [
     tagline: 'Download manager that fetches a file in parts and restarts the ones that stall',
     summary: 'GDM, the Generic Download Manager, downloads large files in several parts at once and keeps them going. When one part stops moving, only that part is restarted, and after a crash, a restart or a lost network it carries on where it was. Before each download it checks whether a VPN is on and asks first if it is not. Links come in by paste, by drag or from Safari, and a page in the home network shows the progress on a phone. It runs on Intel and Apple silicon Macs with macOS Sequoia or later.',
     features: [
+      { v: '0.2.1', text: 'Always spells out the country of each server after its flag' },
       { v: '0.2.0', text: 'Shows the IP address the internet sees and whether a VPN is on, in green or red, also when the VPN runs on the router' },
       { v: '0.2.0', text: 'Checks before every download: with the VPN on it starts at once, otherwise GDM asks first, or waits and starts when the VPN comes on' },
       { v: '0.2.0', text: 'Shows the parts of each file filling up, and names each server it comes from with its country' },
@@ -1644,6 +1656,53 @@ const apps = [
     }
   },
   {
+    id: 'note4note',
+    category: 'notes',
+    name: 'Note4Note',
+    platform: 'Mac · iPhone · iPhone Duo',
+    devices: ['mac', 'iphone', 'duo'],
+    icon: 'icons/note4note.png',
+    tagline: 'Notes that look finished while you write, kept as plain files in your own iCloud Drive',
+    summary: 'Note4Note is a notes app for Mac and iPhone. You write with headings, checklists, tables, colors and pictures and only ever see the finished text, while each note is saved as an ordinary Markdown file in your iCloud Drive. Notes live in notebooks and sub-notebooks with colored letter tiles, and #tags, search, pins and a To-do view help find them again. A note can be shared with people you invite, for reading only or for changing, together with its pictures and a web page that opens in any browser. There is no account to create and no server besides iCloud.',
+    duo: 'Unfolded, the list and the open note sit side by side, the notebooks slide in from the left, and the note\'s buttons run down the right edge. Closed, it works like the iPhone app.',
+    features: [
+      { v: '0.4.0', text: 'Siri and Spotlight find notes by title, text, notebook and tag, and open them' },
+      { v: '0.3.0', text: 'Eight text colors and eight highlights, each with its own keyboard shortcut; the button repeats the color used last' },
+      { v: '0.2.0', text: 'Invite people to a note through iCloud. Each note is view only or can be changed, as you decide, and invited people also get a web page of it to read, pictures included' },
+      { v: '0.2.0', text: 'Paste or drop pictures into a note, or pick them with the Picture button' },
+      { v: '0.2.0', text: 'Text colors, highlights, underline and alignment, with undo and redo buttons' },
+      { v: '0.2.0', text: 'Info sidebar with dates, word count and a table of contents that jumps to each heading' },
+      { v: '0.2.0', text: 'Search inside a note with every match marked, in tables too' },
+      { v: '0.2.0', text: 'Notebooks open and close, and each has a tile with a letter and color of your choice' },
+      { v: '0.2.0', text: 'iPhone Duo: the list and the note side by side on the inner display' },
+      { v: '0.2.0', text: 'A searchable guide with pictures, built into the app' },
+      { v: '0.1.0', text: 'Notes show finished text while you write: headings, checklists, tables, quotes and links, never formatting signs' },
+      { v: '0.1.0', text: 'Every note is a plain Markdown file in your own iCloud Drive, readable by other apps' },
+      { v: '0.1.0', text: 'Notebooks inside notebooks, moved by drag and drop, plus #tags, pinned and starred notes, and a To-do view of open checkboxes' },
+      { v: '0.1.0', text: 'If a note changes on two devices at once, both versions are kept' },
+      { v: '0.1.0', text: 'Imports notes, notebooks, tags and pictures from UpNote on the Mac' }
+    ],
+    tech: 'Swift 6 · SwiftUI · TextKit 2 · iCloud Documents · iCloud Drive sharing · Markdown · Local SwiftPM package',
+    screenshots: {
+      mac: [
+        'screenshots/note4note/01-a-note-with-picture-checklist-and-info.png',
+        'screenshots/note4note/02-search-in-a-note-dark.png',
+        'screenshots/note4note/03-the-web-page-invited-people-read.png'
+      ],
+      iphone: [
+        'screenshots/note4note/01-notebooks.png',
+        'screenshots/note4note/02-a-note.png',
+        'screenshots/note4note/03-invite-people.png',
+        'screenshots/note4note/04-new-notebook-letter-and-color.png'
+      ],
+      duo: [
+        'screenshots/note4note/01-list-and-note-side-by-side-inner-display.png',
+        'screenshots/note4note/02-notebooks-sidebar-inner-display.png'
+      ],
+      watch: []
+    }
+  },
+  {
     id: 'nagnag',
     category: 'health',
     name: 'NagNag',
@@ -1747,7 +1806,8 @@ function renderCards() {
     finance: 'grid-finance',
     home: 'grid-home',
     networking: 'grid-networking',
-    health: 'grid-health'
+    health: 'grid-health',
+    notes: 'grid-notes'
   };
 
   apps.forEach((app, index) => {
