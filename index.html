@@ -119,6 +119,7 @@
     .c-networking { background: var(--slate); }
     .c-health { background: var(--violet); }
     .c-notes { background: #3a5f8f; }
+    .c-files { background: #2458ca; }
 
     /* ── Layout: the sidebar and the page, as in ShelfSpoken's main window ── */
     .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
@@ -158,6 +159,20 @@
     header p { margin-top: 12px; font-size: 18px; color: var(--dim); }
     .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .appearance { margin-top: 10px; margin-bottom: 0; }
+
+    /* What the apps have in common: one panel above the categories. */
+    .common { max-width: 1180px; margin: 28px auto 0; padding: 0 32px; }
+    .common h2 { font: 700 21px var(--f-display); letter-spacing: -.01em; margin-bottom: 14px; }
+    .common ul {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px 28px;
+      background: var(--page); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: var(--cardshadow); padding: 20px;
+    }
+    .common li { display: flex; gap: 12px; }
+    .common li > .gl { font-size: 20px; color: var(--blue); margin-top: 1px; }
+    .common h3 { font-size: 14.5px; font-weight: 650; line-height: 1.5; }
+    .common p { font-size: 13.5px; line-height: 1.5; color: var(--dim); }
 
     .category { max-width: 1180px; margin: 0 auto; padding: 0 32px; scroll-margin-top: 16px; }
     .category-label {
@@ -358,6 +373,9 @@
       color: var(--green); background: var(--green-tint);
       border-radius: 99px; padding: 1px 8px;
     }
+    .main-list { list-style: none; margin-top: 14px; }
+    .main-list li { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; line-height: 1.5; padding: 3px 0; }
+    .main-list .gl { color: var(--green); font-size: 12px; stroke-width: 2.2; transform: translateY(1px); }
     .feature-list { list-style: none; }
     .feature-list li {
       display: flex; gap: 10px; align-items: baseline;
@@ -470,6 +488,7 @@
       .place { flex: none; margin: 0 2px; padding: 6px 10px; font-size: 13px; }
       header { padding: 28px 18px 4px; }
       header p { font-size: 16px; }
+      .common { padding: 0 16px; margin-top: 20px; }
       .category { padding: 0 16px; scroll-margin-top: 64px; }
       .category-label { margin: 32px 0 12px; font-size: 19px; }
       .grid { grid-template-columns: 1fr; }
@@ -496,6 +515,13 @@
   <symbol id="g-house" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11M5.5 9v11h13V9M10 20v-6h4v6"/></symbol>
   <symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.4 7.5 9.7 4.4-1.3 7.5-5.1 7.5-9.7V5.8z"/><path d="m8.8 12 2.3 2.3 4.3-4.5"/></symbol>
   <symbol id="g-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.9C3 6.2 5.1 4 7.7 4c1.8 0 3.4 1 4.3 2.6C12.9 5 14.5 4 16.3 4 18.9 4 21 6.2 21 8.9c0 6.1-9 11.6-9 11.6z"/></symbol>
+  <symbol id="g-steps" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="g-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2"/></symbol>
+  <symbol id="g-contrast" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 4v16M12 9h4.5M12 13h5M12 17h3"/></symbol>
+  <symbol id="g-fold" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM12 5v14"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="g-panes" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17zM12 5v14M6 9h3.5M14.5 9h3.5"/></symbol>
   <symbol id="g-note" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
   <symbol id="g-chevron" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
   <symbol id="g-xmark" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
@@ -513,6 +539,7 @@
       <a class="place" href="#cat-networking"><span class="badge c-networking"><svg class="gl"><use href="#g-shield"/></svg></span>Networking &amp; Privacy<span class="n" data-count="networking"></span></a>
       <a class="place" href="#cat-health"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health<span class="n" data-count="health"></span></a>
       <a class="place" href="#cat-notes"><span class="badge c-notes"><svg class="gl"><use href="#g-note"/></svg></span>Notes &amp; Writing<span class="n" data-count="notes"></span></a>
+      <a class="place" href="#cat-files"><span class="badge c-files"><svg class="gl"><use href="#g-panes"/></svg></span>Files &amp; Utilities<span class="n" data-count="files"></span></a>
     </div>
   </nav>
 
@@ -528,6 +555,18 @@
       </div>
       <p>Native Swift apps for Mac, iPhone, iPhone Duo &amp; Apple Watch</p>
     </header>
+
+    <section class="common" aria-labelledby="common-title">
+      <h2 id="common-title">Common features</h2>
+      <ul>
+        <li><svg class="gl" aria-hidden="true"><use href="#g-steps"/></svg><div><h3>Guided settings</h3><p>Where an app needs a setting changed, in the app itself, on the Mac or on the iPhone, an interactive guide goes through it one step at a time, with why it matters and what is good practice.</p></div></li>
+        <li><svg class="gl" aria-hidden="true"><use href="#g-lock"/></svg><div><h3>Private</h3><p>No ads and no tracking. Your data is kept on your own devices and in your own iCloud. Some features use an outside service, such as Audible, or Claude with your own key.</p></div></li>
+        <li><svg class="gl" aria-hidden="true"><use href="#g-clock"/></svg><div><h3>Version history</h3><p>Tap the version at the bottom of Settings to read what changed in each release.</p></div></li>
+        <li><svg class="gl" aria-hidden="true"><use href="#g-contrast"/></svg><div><h3>Light and Dark</h3><p>Most apps follow the system or let you choose, and the newest Mac apps add color themes, your own included.</p></div></li>
+        <li><svg class="gl" aria-hidden="true"><use href="#g-fold"/></svg><div><h3>Ready for iPhone Duo</h3><p>Most iPhone apps use the unfolded display to show two things side by side.</p></div></li>
+        <li><svg class="gl" aria-hidden="true"><use href="#g-bolt"/></svg><div><h3>Native</h3><p>Built with Swift and SwiftUI for each device, with almost nothing from outside.</p></div></li>
+      </ul>
+    </section>
 
     <section class="category" id="cat-audio">
       <h2 class="category-label"><span class="badge c-audio"><svg class="gl"><use href="#g-waveform"/></svg></span>Audiobook &amp; Audio<span class="n" data-count="audio"></span></h2>
@@ -559,6 +598,11 @@
       <div class="grid" id="grid-notes"></div>
     </section>
 
+    <section class="category" id="cat-files">
+      <h2 class="category-label"><span class="badge c-files"><svg class="gl"><use href="#g-panes"/></svg></span>Files &amp; Utilities<span class="n" data-count="files"></span></h2>
+      <div class="grid" id="grid-files"></div>
+    </section>
+
     <footer>
       <p>All apps built with Swift &amp; SwiftUI &mdash; almost no external dependencies (Workouts uses MarkdownUI for its Guide tab).</p>
     </footer>
@@ -586,29 +630,31 @@
 // BEGIN GENERATED VERSIONS
 // build_site.py rewrites this block from each project's MARKETING_VERSION. Do not edit it.
 const appVersions = {
-  audiorec: [{ label: '', version: '1.3.2' }],
-  wavesmith: [{ label: '', version: '3.6.4' }],
+  audiorec: [{ label: '', version: '1.4.0' }],
+  wavesmith: [{ label: '', version: '3.7.0' }],
   bookplayer: [{ label: '', version: '3.1.2' }],
   shelfspoken: [{ label: '', version: '6.16.0' }],
-  enki: [{ label: 'Mac', version: '2.3.3' }, { label: 'iPhone', version: '1.1.0' }],
+  enki: [{ label: 'Mac', version: '2.4.0' }, { label: 'iPhone', version: '1.1.0' }],
   enkibridge: [{ label: '', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.2.0' }],
   vaulta: [{ label: '', version: '1.2.0' }],
   eightsleep: [{ label: '', version: '1.1.0' }],
-  sunkeeper: [{ label: '', version: '1.14.0' }],
-  wattsup: [{ label: '', version: '1.25.0' }],
-  firewatch: [{ label: '', version: '1.1.1' }],
-  e2drive: [{ label: '', version: '1.8.2' }],
-  argus: [{ label: '', version: '2.0.0' }],
+  sunkeeper: [{ label: '', version: '1.15.0' }],
+  wattsup: [{ label: '', version: '1.26.0' }],
+  firewatch: [{ label: '', version: '1.3.0' }],
+  e2drive: [{ label: '', version: '1.10.1' }],
+  argus: [{ label: '', version: '2.2.0' }],
   gdm: [{ label: '', version: '0.4.0' }],
-  glucalyzer: [{ label: '', version: '2.0.0' }],
-  biometric: [{ label: '', version: '1.1.3' }],
-  workouts: [{ label: '', version: '2.5.1' }],
+  pane2pane: [{ label: '', version: '1.1.1' }],
+  glucalyzer: [{ label: '', version: '2.1.0' }],
+  biometric: [{ label: '', version: '1.2.0' }],
+  workouts: [{ label: '', version: '2.6.0' }],
   nagnag: [{ label: '', version: '1.5.0' }],
   note4note: [{ label: '', version: '0.6.0' }]
 };
 // END GENERATED VERSIONS
 
+// `main`: five or so short main features, shown right after the summary. `features`: everything, by version.
 const apps = [
   {
     id: 'audiorec',
@@ -619,7 +665,15 @@ const apps = [
     icon: 'icons/audiorec.png',
     tagline: 'Audiobook stream recorder with autosplit and Audible metadata, in a dark “Tape Deck” UI',
     summary: 'Reel2Reel records audiobooks straight out of Safari as they play, automatically splitting the recording into separate chapter files during quiet pauses and keeping a log of every segment. It can run completely unattended, pausing and resuming playback on its own between chapters. Once recording finishes, it tags every file with the book\'s title, author, narrator, and cover art — pulled in from Audible with one click, or entered by hand (with its own cover-art picker) when a title can\'t be found. The interface is styled as a hardware tape deck, in a hand-tuned Dark or Light theme (or Auto, which follows the system) with level meters and a playback-source selector in the transport bar.',
+    main: [
+      'Records any audio the Mac plays, with a focus on audiobooks in Safari',
+      'Splits long recordings into files at quiet moments',
+      'Runs unattended, pausing and resuming Safari between segments',
+      'Fills in title, author, narrator and cover from Audible',
+      'Three quality presets, level meters and a log of every segment'
+    ],
     features: [
+      { v: '1.4.0', text: 'Step-by-step guides for setting up BlackHole and the recording output' },
       { v: '1.0', text: 'Captures audio at high quality (48 kHz) from anything playing through the Mac\'s system audio, not just Safari itself' },
       { v: '1.0', text: 'Three recording quality presets: Audiobook (smallest files, optimized for voice), Radioshow (balanced stereo), and Music (highest quality, full stereo)' },
       { v: '1.0', text: 'Autosplit mode: splits the recording into separate files at a set length (just under an hour by default), optionally waiting for a quiet moment before cutting' },
@@ -663,7 +717,15 @@ const apps = [
     icon: 'icons/wavesmith.png',
     tagline: 'Transcode, tag, merge, split and decrypt audiobook files, with real chapter titles from Audible',
     summary: 'WaveSmith is a Mac toolbox for preparing audiobook files, with four tools in one app. Transcode converts audio, including copy-protected Audible files, into Audiobook, Radioshow, Music (all M4B/M4A) or MP3, with an optional volume-normalizing step. Write Tags fills in a book\'s title, author, narrator, chapter number and cover art, correctly even for a whole folder of chapter files. Merge and AutoSplit combine or split files without touching the sound quality. It can also fetch a book\'s real chapter titles from Audible, line them up with the chapters in your file by timestamp, and use them to name and tag every split segment. The whole pipeline is much faster than before: a transcode that took about 19 minutes now takes about 2.',
+    main: [
+      'Converts audio, Audible AAX and AAXC included, to M4B, M4A or MP3',
+      'Merges and splits files without re-encoding',
+      'Real chapter titles from Audible, lined up by timestamp',
+      'Tags whole folders with title, author, narrator and cover',
+      'Normalizes volume and checks the result for clipping'
+    ],
     features: [
+      { v: '3.7.0', text: 'Step-by-step guides for the folders, sign-in and tools a message asks for, with why and good practice' },
       { v: '1.2.0', text: 'Reads MP3, AAC, M4A, M4B, FLAC, and copy-protected Audible AAX/AAXC files; four output presets to choose from: Audiobook, Radioshow, and Music (all produce M4B/M4A audiobook files) or Audio MP3' },
       { v: '', text: 'Each preset trades quality against file size — Audiobook is smallest and optimized for spoken word, Music is full-quality stereo' },
       { v: '1.1', text: 'Write Tags fills in cover art, title, author, narrator, genre, year, track number, and a subtitle — and gets the track number and chapter title right for every file, even when tagging a whole folder of chapter files at once' },
@@ -765,6 +827,13 @@ const apps = [
     icon: 'icons/bookplayer.png',
     tagline: 'Audiobook and podcast player with read-along, spoiler-free character lookups and a chapter-sized scrubber',
     summary: 'VocalTome is a sophisticated audiobook player for iPhone, with precise seeking, adjustable playback speed, a reader that follows the narration, and character lookups that never spoil the story. It plays M4A, M4B and MP3 files organized into book folders, reads chapter markers from the file itself, and remembers exactly where you left off. A second shelf holds podcasts, the library is searchable by title or author, and the scrubber covers one chapter at a time, so even a sixteen-hour book can be positioned to the second. If a book\'s folder also holds a PDF (maps, illustrations, or the whole book), a PDF button opens a reader with a mini player attached, so you can read along while the audio keeps playing. When the folder holds the reflowed EPUB that Enki makes, the reader follows the narration by itself: the sentence being spoken is highlighted and kept in view, and tapping any sentence moves the narration there. Who is explains a character: tap a name in the reader, or ask Siri, and hear who they are, told only as far as you have got in the book, so nothing is spoiled. Cover art sets the app\'s background color, and playback works properly from the lock screen, AirPods and CarPlay. It is built for iPhone Duo: on the closed outer display the player\'s controls sit on a vertical bar, and unfolded the chapter list and the PDF reader each get a column beside the player.',
+    main: [
+      'Plays M4A, M4B and MP3 books by file, folder or series',
+      'Read along: the spoken sentence is highlighted in the text',
+      'Who is: character lookups that never spoil the story',
+      'Scrubber for one chapter at a time, speed from 0.4x to 3.0x',
+      'Bookmarks with notes, PDFs beside the audio, and a podcast shelf'
+    ],
     duo: 'Outer display: the library, speed and chapter buttons are standard toolbar controls, so they move to the vertical bar alongside the screen. Inner display: a chaptered book shows its chapter list in a column beside the player, tinted from the cover art, so choosing a chapter never covers the transport controls. The PDF reader turns the player into a narrow column beside the page, so you can read along without losing the controls.',
     features: [
       { v: '', text: 'Plays M4A, M4B, and MP3 audiobook files' },
@@ -830,8 +899,16 @@ const apps = [
     icon: 'icons/shelfspoken.png',
     tagline: 'Your personal library, purchased or borrowed, plus automated clean-up and maintenance for the copies on your drives',
     summary: 'ShelfSpoken keeps the books you have read, are reading and want to read, wherever they came from: Audible, a public library loan, a CD, a print book, a friend’s copy. Every one is a title like any other, on the Mac and the iPhone, kept in sync through iCloud. For the books you keep as audio, a small reel on the cover says a local copy is there; where the files live and whether they are in order is Maintenance’s job, out of sight. One sidebar holds the places: Personal Titles (the shelf, where the app opens), Audible Libraries (every book bought on every account, downloaded and unlocked into one tidy .m4b), and Maintenance, which audits titles, files and backups and fixes them only after asking. WaveSmith, the audio workshop, and the IDrive e2 backup sit under Tools, and Settings is a place like the others. A book’s details are for reading: where it came from, whether there is a local copy, status, rating and the summary, with everything that maintains the record kept in Edit. It also works with Siri and Apple Intelligence: ask which books in a series you have read, say “Add to ShelfSpoken” with a book’s page on screen, or point the camera at a cover to see whether it is already on your shelf.',
+    main: [
+      'One shelf for every book read, being read or wanted, from any source',
+      'Syncs between Mac and iPhone through iCloud',
+      'Audible libraries from several accounts, with downloads',
+      'Finds book details on Audible and copies at your public libraries',
+      'Audits files and backups, and fixes them only after asking'
+    ],
     duo: 'The library grid fills the inner display with as many columns as fit, rather than two phone-width columns; the outer display shows the standard phone layout with the bars on the side. A book\'s detail screen puts a capped-size cover beside the title block, in the same proportions as the Mac, and an Edit button opens every field (subtitle, series, genre, tags, publisher, ASIN, cover, length and blurb).',
     features: [
+      { v: '6.16.0', text: 'Where a message asks for a setting, a step-by-step guide opens the page and explains why and what is good practice' },
       { v: '', text: 'Tracks title, subtitle, author, narrator, series and book number, genre, cover art, description, publisher, star rating, and reading status for every book' },
       { v: '', text: 'Reading-status tabs: Finished, Reading, Want to Read, Did not finish, Hidden, and All' },
       { v: '3.1', text: 'Syncs automatically and privately between Mac and iPhone via iCloud' },
@@ -931,7 +1008,6 @@ const apps = [
       { v: '6.6.0', text: 'The tag clean-up adds a missing or small cover, joins a book delivered in parts into one file, and turns an old-style chapter list into proper chapters, and says plainly what it can’t fix' },
       { v: '6.6.0', text: 'The folder clean-up fixes folders that differ only in capitals, moves PDFs and EPUBs with their book, and removes folders left holding only covers' },
       { v: '6.6.0', text: 'Books found on your drives but not yet in your titles can be added in bulk, or their files removed, and a library catalogue can supply details Audible doesn’t have' },
-      { v: '6.16.0', text: 'Where a message asks for a setting, a step-by-step guide opens the page and explains why and what is good practice' },
       { v: '6.15.0', text: 'A book’s ebook, read-along, character list and PDF can sit in a folder beside it, and are fetched from cloud storage when it is played or downloaded' },
       { v: '6.14.0', text: 'Any book can be played from its details, from where you stopped, with chapters, speed and bookmarks; with an EPUB the text follows the narrator, and a click on a name says who it is' },
       { v: '6.13.0', text: 'Checkout by chapter names the files after the chapters, so they sort in the book’s order, and can combine the first two chapters' },
@@ -1003,8 +1079,16 @@ const apps = [
     icon: 'icons/enki.jpg',
     tagline: 'AI book summaries, character lists, text-to-speech and transcription, plus chat with your own local AI',
     summary: 'Enki is a suite of AI reading and audio tools, in two apps. EnkiMac, for the Mac, holds BookRole, Orvox and Chat. BookRole reads an ebook chapter by chapter, using your own local AI server to write a running summary, then sends that summary to Anthropic\'s Claude (with your own account) to build a full character list. It can also write Pop-Sci summaries or a 50% abbreviation that keeps the author\'s reasoning and examples. Orvox turns text into a chaptered, narrated audiobook and transcribes spoken audio back to text, both with a local on-device AI voice. Every book it narrates also gets a reflowed EPUB and a read-along file timing each sentence, and Sync Audio/Text makes the same pair for an audiobook you already have by listening to it on the Mac, so VocalTome can highlight each sentence as it is spoken. Enki for iPhone is a chat client for the same local AI, hosted on your own network by EnkiBridge, with a Live Activity that shows generation progress on the Lock Screen and Dynamic Island. Everything stays local except the character-list step, which needs a Claude account.',
+    main: [
+      'Turns a PDF, EPUB or text into a narrated audiobook with chapters',
+      'Transcribes recordings to text on the Mac',
+      'Chapter summaries and spoiler-free character lists',
+      'Read-along files that VocalTome follows',
+      'Chat with your own local AI server on Mac and iPhone'
+    ],
     duo: 'Unfolded or closed, the conversation uses the whole width of the display, and the saved servers open as a sheet from the server button.',
     features: [
+      { v: 'Mac 2.4.0', text: 'Step-by-step guides for adding a server and an API key' },
       { v: 'Mac 0.1', text: 'BookRole reads an EPUB or text file and writes a chapter-by-chapter summary of the story using your local AI server' },
       { v: 'Mac 0.1', text: 'From that summary, a full character list is built using Anthropic\'s Claude — this one step needs your own Claude account and API key, unlike everything else in Enki, which stays on your local network' },
       { v: 'Mac 0.1', text: 'Spelling variants of the same character\'s name across chapters are automatically caught and merged into one entry' },
@@ -1062,6 +1146,13 @@ const apps = [
     icon: 'icons/enkibridge.png',
     tagline: 'Menu-bar host for a local OpenAI-compatible LLM server',
     summary: 'EnkiBridge is a small Mac menu-bar helper that starts and looks after the local AI server that Enki — and anything else on your network — talks to. It runs quietly in the background with no window, notices if a compatible server is already running instead of starting a duplicate, checks that the server is actually reachable from other devices before reporting it as ready, and only shuts down servers it started itself. Switch between mlx-vlm and Ollama from the menu.',
+    main: [
+      'Starts and looks after a local AI server from the menu bar',
+      'Switches between mlx-vlm and Ollama',
+      'Checks that other devices can really reach the server',
+      'Uses a server that is already running and stops only its own',
+      'Live log, and starts at login'
+    ],
     features: [
       { v: '1.0', text: 'Lives entirely in the menu bar — no icon in the Dock, no window to manage' },
       { v: '1.0', text: 'The AI server it runs is fully configurable, so switching to a different local AI engine is just a settings change' },
@@ -1091,6 +1182,13 @@ const apps = [
     icon: 'icons/siftit.jpeg',
     tagline: 'Detect and track recurring expenses from bank CSV imports',
     summary: 'SiftIt scans your bank statement exports and automatically finds your recurring subscriptions and bills, no need to enter anything by hand. It looks for charges that repeat on a regular schedule — weekly, monthly, yearly, and so on — at a consistent amount, and sorts them into subscriptions versus one-off purchases. You can add notes, links, and renewal dates to anything it finds, and track your credit cards\' expiration dates alongside them. Everything stays on your device — nothing is sent anywhere.',
+    main: [
+      'Finds subscriptions and recurring bills in bank statements',
+      'Reads CSV exports from over 20 banks and cards',
+      'Recognizes schedules from every two weeks to once a year',
+      'Notes, links and renewal dates for every charge',
+      'Tracks credit cards and when they expire'
+    ],
     duo: 'The transaction table is eleven columns wide, wider than any iPhone, so it now scrolls sideways with every column intact instead of clipping the first and last columns off both edges of the inner display.',
     features: [
       { v: '1.0', text: 'Reads CSV exports from over 20 different banks and credit cards automatically, without needing a specific format' },
@@ -1130,6 +1228,13 @@ const apps = [
     icon: 'icons/vaulta.png',
     tagline: 'Warranty and inventory tracker with AI-powered receipt extraction',
     summary: 'Vaulta keeps track of warranties and receipts for everything you own. Scan or photograph a receipt and it reads the details automatically (item, price, tax and total) using a mix of built-in text recognition and AI, checked against each other so mistakes get caught. It works out when each item\'s manufacturer and extended warranty expires, and keeps a separate inventory of belongings with their own photos and notes, synced across your devices. Siri and Shortcuts can add a purchase from a receipt, add and look up inventory items, and check or update a warranty.',
+    main: [
+      'Reads receipts from the camera, photos or files',
+      'Works out when each warranty ends, extended ones included',
+      'Inventory of belongings with photos and notes',
+      'Add and look up items with Siri and Shortcuts',
+      'Syncs through iCloud, with full export and import'
+    ],
     duo: 'Inventory shows a list and its detail side by side when there is room for two columns (the unfolded inner display), and a push-style list on the closed outer display; tapping an inventory row now opens it everywhere.',
     features: [
       { v: '1.0', text: 'Add a receipt by scanning it with the camera, picking a photo, choosing a file, or sharing it in from another app' },
@@ -1170,6 +1275,13 @@ const apps = [
     iconGradient: 'linear-gradient(135deg, #1a1a2e, #16213e)',
     tagline: 'Eight Sleep data explorer with trend charts and a nightly recovery score',
     summary: 'SleepAlyzer imports data from an Eight Sleep smart mattress and turns it into an easy-to-read picture of sleep quality. It charts resting heart rate and heart rate variability over time, and scores each night out of 100 based on how well heart rate dipped and recovered during sleep, compared against an ideal recovery pattern. Scores and trends can be reviewed night by night or across weeks, months, and years, and everything can be exported to a spreadsheet. (SleepAlyzer was previously called JSONtoCSV, back when exporting to a spreadsheet was its only job.)',
+    main: [
+      'Imports Eight Sleep data by drag and drop',
+      'Scores each night from 0 to 100 by how the heart rate recovers',
+      'Heart rate and variability trends from one night to years',
+      'Shows how every score was worked out',
+      'Exports everything to a spreadsheet'
+    ],
     features: [
       { v: '', text: 'Imports Eight Sleep\'s exported data files, handling older and newer export formats automatically' },
       { v: '', text: 'Saves every imported night locally and avoids importing the same night twice' },
@@ -1203,7 +1315,15 @@ const apps = [
     iconGradient: 'linear-gradient(135deg, #f7971e, #ffd200)',
     tagline: 'Tesla Powerwall monitoring daemon with HomeKit sponge load control',
     summary: 'SunKeeper is a background Mac app that keeps constant watch over a home Tesla Powerwall solar and battery system. It checks in every minute for live power, battery level, and grid status, and separately fills in each day\'s full history so nothing is missed if the Mac was ever off. It looks ahead at the next day\'s solar forecast, and if a shortfall is expected, it can automatically switch off configured smart-plug devices to save battery for essentials. All of this live data is shared with the WattsUpHome app on your phone.',
+    main: [
+      'Records solar, battery and grid every minute',
+      'Plans the day\'s battery reserve from the solar forecast',
+      'Switches off chosen devices before sunset when the battery runs short',
+      'Finds and fills gaps in the energy history',
+      'Feeds live data to WattsUpHome'
+    ],
     features: [
+      { v: '1.15.0', text: 'A step-by-step guide for getting missing API tokens onto a new Mac' },
       { v: '1.0', text: 'Runs quietly in the Mac menu bar, with full access to HomeKit for controlling smart-home devices' },
       { v: '1.0', text: 'Checks in with the Powerwall every minute for live power flow, battery charge, grid status, and today\'s energy totals' },
       { v: '1.0', text: 'Keeps a detailed local history of every reading, at both a minute-by-minute and longer-term summary level' },
@@ -1261,8 +1381,16 @@ const apps = [
     icon: 'icons/wattsup.png',
     tagline: 'Home control hub for energy, HomeKit and theater, with a morning brief and alarms that ring on silent',
     summary: 'WattsUpHome is a home control app for iPhone, iPad and Mac that brings home theater control, smart-home devices, security cameras and real-time solar and battery data (fed live from SunKeeper) into one dashboard, with charts of daily, monthly and yearly production. Sunbreak is its morning briefing: it greets you by name, estimates when the marine layer will burn off, reads out today\'s and the coming days\' calendar and reminders (holidays and birthdays by name), and sets alarms for appointments that ring even on silent, with snooze choices on the Lock Screen and in the Dynamic Island. Energy accounting includes PG&E NEM 2.0 true-up tracking with a cash-versus-value break-even. On iPhone Duo every tab gets a second pane when unfolded.',
+    main: [
+      'Lights, scenes, thermostats, cameras and home theater in one place',
+      'Live solar, battery and grid data, with history charts',
+      'Powerwall controls and net-metering costs',
+      'Sunbreak: a spoken morning brief with weather and calendar',
+      'Alarms for appointments that ring even on silent'
+    ],
     duo: 'Unfolded, each tab gets a second pane: the theater controls fill their half beside the device tiles, and both camera feeds stay upright. The theater screen scrolls on a display too short for the whole column, so nothing is out of reach.',
     features: [
+      { v: '1.26.0', text: 'Step-by-step guides for calendar access and connecting the receiver' },
       { v: '1.25.0', text: 'Electric heaters against gas over the whole heating season: saved so far, still ahead and in total' },
       { v: '1.25.0', text: 'Gas spending each winter compared with the winter before' },
       { v: '1.25.0', text: 'Simpler solar billing page: whole dollars, with explanations one tap away' },
@@ -1349,7 +1477,16 @@ const apps = [
     icon: 'icons/firewatch.png',
     tagline: 'Privacy and tracker-exposure dashboard for a Firewalla network, with AI-assisted block rules',
     summary: 'Firewacha is a privacy dashboard for a home Firewalla network. It shows every device on the network and what it\'s connecting to, flags known trackers and risky destinations, and lets you review and allow, ignore, or block anything at a glance, with an auto-block option for repeat offenders. It\'s built to handle a busy home network\'s full day of traffic — tens of thousands of connections — without slowing down. An AI rule audit researches the destinations you have flagged, with grounded web search, and recommends what to block.',
+    main: [
+      'Shows what every device on the network connects to',
+      'Flags trackers and risky destinations',
+      'Allow, ignore or block in one click, or block automatically',
+      'AI audit that researches destinations and recommends blocks',
+      'Names the app behind a connection, together with Argus'
+    ],
     features: [
+      { v: '1.3.0', text: 'The iPhone can answer too: Argus on the iPhone sends its log over the home network, so Firewacha can name the app behind an iPhone connection' },
+      { v: '1.2.0', text: 'Step-by-step guides for adding keys, connecting Argus on another device and stopping a block that leaks' },
       { v: '1.0.0', text: 'Signs in securely through Firewalla\'s own login page, without the app ever seeing or storing a password' },
       { v: '1.0.0', text: 'Streams live connection data directly from the Firewalla box, summarized by device rather than raw byte-by-byte' },
       { v: '1.0.0', text: 'Every connection is automatically checked against tracker lists, ownership records, domain-cloaking tricks, and reputation data to flag what\'s worth attention' },
@@ -1387,7 +1524,16 @@ const apps = [
     icon: 'icons/e2drive.png',
     tagline: 'IDrive e2 cloud buckets as folders in Finder, shared by every app on the Mac',
     summary: 'E2Drive puts your IDrive e2 object storage in Finder. Each account appears under Locations with its buckets as ordinary folders, and a file downloads the first time something opens it. The mount is read-only, so nothing in the cloud changes by accident. Because it is a normal Finder location, other apps read from it with no cloud keys of their own: WaveSmith and ShelfSpoken pick audiobooks straight from it. E2Drive lives in the menu bar, where each account can be refreshed, opened in Finder or checked at a glance.',
+    main: [
+      'IDrive e2 buckets as folders in Finder',
+      'Files download the first time they are opened',
+      'Browse, search, upload and download in bucket windows',
+      'Audiobook Sync keeps Macs and the cloud in step',
+      'Other apps can use the storage without holding its keys'
+    ],
     features: [
+      { v: '1.10.0', text: 'Other apps such as Pane2Pane can upload any kind of file through it, never over an existing one' },
+      { v: '1.9.0', text: 'Step-by-step guides for starting at login and connecting a local folder' },
       { v: '1.0.0', text: 'Your IDrive e2 buckets as read-only folders under Locations in Finder, one location per account, so storage in several regions each keeps its own key' },
       { v: '1.0.0', text: 'Files download on first open, with progress shown in Finder, and large audiobooks of several gigabytes download reliably' },
       { v: '1.0.0', text: 'Refresh picks up files uploaded from elsewhere, and other apps can ask for a refresh of just the folders they need and wait until it is done' },
@@ -1427,6 +1573,13 @@ const apps = [
     icon: 'icons/argus.png',
     tagline: 'Which app on your Mac talks to which server, logged quietly around the clock',
     summary: 'Argus, named after the hundred-eyed watchman of Greek myth, keeps a log of every app on the Mac that reaches out to the internet and where it goes. Each line is one app and one destination, with when it was first and last seen and how often, not a flood of individual packets. It never asks for permission, so it can run on a Mac nobody is sitting at and still answer the question later: which app was it that talked to that address last night? When the answer is unwelcome, it can block that destination on the Mac itself. It pairs with Firewacha, which shows that a device on the network reached a suspicious destination; Argus names the app on that Mac that did it.',
+    main: [
+      'Logs which app connected where, and when',
+      'Blocks a destination, a single app or everything',
+      'Emergency switches in the menu bar, with a whitelist',
+      'Never asks, so it works on a Mac nobody is sitting at',
+      'Pairs with Firewacha to name the app behind a connection'
+    ],
     features: [
       { v: '1.0.0', text: 'Records every outgoing connection the moment it opens, even ones that last a split second, and names the app behind it, including helpers and command-line tools working on an app\'s behalf' },
       { v: '1.0.0', text: 'One line per app and destination, with first seen, last seen and a count, kept for 30 days' },
@@ -1439,7 +1592,17 @@ const apps = [
       { v: '1.1.0', text: 'Opening a newer version brings the installed filter up to date without asking again' },
       { v: '2.0.0', text: 'Block a destination on the Mac itself, for one app or for every app, by name (subdomains included) or by address, straight from the log' },
       { v: '2.0.0', text: 'Blocked rows show how often a connection was dropped and are gathered in their own list; rules are listed in Settings with a one-click Unblock' },
-      { v: '2.0.0', text: 'Still never asks: it drops only what a rule covers and lets everything else through, unattended' }
+      { v: '2.0.0', text: 'Still never asks: it drops only what a rule covers and lets everything else through, unattended' },
+      { v: '2.1.0', text: 'Two emergency switches in the menu bar cut the Mac off from the internet, open connections included: one isolates it completely, home network included, the other spares the home network and a whitelist; both stay on after a restart' },
+      { v: '2.1.0', text: 'The whitelist holds apps, domains and addresses, and all of Apple\'s own apps and services as a single entry, recognised by their signature' },
+      { v: '2.1.0', text: 'Cut a single app off from the internet altogether, helpers included, while it still reaches the home network' },
+      { v: '2.1.0', text: 'Hide Apple leaves everything that goes to Apple out of the log, with a built-in list of the domains and addresses that covers' },
+      { v: '2.1.0', text: 'A built-in guide explains the whole app, with pictures and search, and every button has a tooltip' },
+      { v: '2.1.0', text: 'Allowing the filter in System Settings comes with a step-by-step guide that stays beside the page and says why each step is needed' },
+      { v: '2.1.0', text: 'Settings in pages with cards, and themes for every window: Default, Light, Dark, Sand, Graphite, Ocean or your own colors' },
+      { v: '2.2.0', text: 'Fold the log to one line per app, with its latest destination and how many more there are; double-click a line to see them all' },
+      { v: '2.2.0', text: 'Hide Apple also leaves out Apple\'s own apps and background services, whatever they connect to, while browsers and mail stay in view' },
+      { v: '2.2.0', text: 'The sidebar lists each app once, together with its helpers' }
     ],
     tech: 'Network Extension content filter (system extension) · NEFilterDataProvider · Code Signing Services audit-token lookup · ip-api.com · SwiftUI Table · Liquid Glass with Sequoia fallback · Swift 6',
     screenshots: {
@@ -1458,6 +1621,13 @@ const apps = [
     icon: 'icons/gdm.png',
     tagline: 'Download manager that fetches a file in parts and restarts the ones that stall',
     summary: 'GDM, the Generic Download Manager, downloads large files in several parts at once and keeps them going. When one part stops moving, only that part is restarted, and after a crash, a restart or a lost network it carries on where it was. Before each download it checks whether a VPN is on and asks first if it is not. Links come in by paste, by drag or from Safari, and a page in the home network shows the progress on a phone. It runs on Intel and Apple silicon Macs with macOS Sequoia or later.',
+    main: [
+      'Downloads each file in several parts at once',
+      'Restarts only the part that got stuck',
+      'Carries on after a crash, sleep or a lost network',
+      'Checks for a VPN before every download',
+      'Takes links from Safari and shows progress on a phone'
+    ],
     features: [
       { v: '0.4.0', text: 'The guides beside macOS and Safari settings say why each step is needed and what is good practice' },
       { v: '0.3.0', text: 'Themes color every window: six to choose from, and your own' },
@@ -1489,6 +1659,56 @@ const apps = [
     }
   },
   {
+    id: 'pane2pane',
+    category: 'files',
+    name: 'Pane2Pane',
+    platform: 'macOS',
+    devices: ['mac'],
+    icon: 'icons/pane2pane.png',
+    tagline: 'Dual-pane file manager for copying, moving and comparing files side by side',
+    summary: 'Pane2Pane shows two folders side by side, with tabs in each pane, so files go from one place to the other in a keystroke. Every copy and move runs in the background with progress, undo and a log, and a half-finished copy never leaves a broken file behind. It previews audio, video, text, tables, Markdown and e-books with the space bar, syncs folders, renames in bulk, handles archives and shows where disk space has gone. It runs on Intel and Apple silicon Macs with macOS Sequoia or later.',
+    main: [
+      'Two folders side by side, with tabs',
+      'Copies and moves with progress, undo and a log',
+      'Quick View for audio, video, tables, Markdown and e-books',
+      'Folder sync and bulk renaming, both with a preview',
+      'Disk Analyzer, archives and App Deleter'
+    ],
+    features: [
+      { v: '1.1.0', text: 'Copies files and folders into IDrive e2 buckets through E2Drive' },
+      { v: '1.0.3', text: 'Folders on a shared drive update by themselves when another computer changes them' },
+      { v: '1.0.3', text: 'A refused move or delete explains how to get the permission, step by step' },
+      { v: '1.0.2', text: 'Runs on Intel Macs and macOS Sequoia as well as macOS 26' },
+      { v: '1.0.2', text: 'Where macOS needs a permission, Show Me How walks through the settings step by step' },
+      { v: '1.0.1', text: 'Settings in a sidebar with search and cards, and a tooltip on every button' },
+      { v: '1.0.0', text: 'Sidebar editor: put the sections in any order and hide the ones you never use' },
+      { v: '0.6.0', text: 'Disk Analyzer: scan a disk or folder, see it as a sunburst and in columns, find the biggest files and clear them out, and free up purgeable space' },
+      { v: '0.6.0', text: 'Every sidebar section folds away, and a help guide with search covers the whole app' },
+      { v: '0.5.0', text: 'Sync two folders one way or both ways, with a preview of every change before it happens' },
+      { v: '0.5.0', text: 'Multi-Rename with rules you can save, and saved syncs and renames one click away in the sidebar' },
+      { v: '0.5.0', text: 'Compress to zip, 7z or tar, with a password for zip; extract, or open an archive like a read-only folder' },
+      { v: '0.5.0', text: 'Favorites in groups with icons and colors, workspaces that bring back whole window layouts, and your own color themes' },
+      { v: '0.5.0', text: 'App Deleter removes an app together with the files it left in the Library' },
+      { v: '0.5.0', text: 'Compare two files or folders in FileMerge, share and print from the file list, and optionally take over Show in Finder for other apps' },
+      { v: '0.4.0', text: 'Every menu command can get its own keyboard shortcut' },
+      { v: '0.4.0', text: 'Search with Spotlight or by name and content, Quick Select by pattern, Quick Open to jump anywhere, pinned tabs and tabs dragged between panes' },
+      { v: '0.4.0', text: 'Icon view next to the list, and video in Quick View with a choice of sound track' },
+      { v: '0.3.2', text: 'CSV and TSV files open as a sortable, filterable table' },
+      { v: '0.3.0', text: 'Network shares in the sidebar, folder sizes in the Size column, and checksums with compare' },
+      { v: '0.2.0', text: 'Copy, move, rename, duplicate and trash with conflict choices, undo, a progress panel and a log' },
+      { v: '0.2.0', text: 'Quick View with the space bar: an audio player with chapters, a Markdown and e-book reader, and previews for everything else' },
+      { v: '0.2.0', text: 'File info beside the list, with full audio and video details' },
+      { v: '0.1.0', text: 'Two panes with tabs, a sidebar of disks and places, a path bar, sorting, hidden files, Light and Dark' }
+    ],
+    tech: 'Swift 6 · SwiftUI · AppKit NSOutlineView for very large folders · SMAppService privileged helper with XPC · QuickLook · AVFoundation · Spotlight · NetFS · Local SwiftPM packages',
+    screenshots: {
+      mac: [],
+      iphone: [],
+      duo: [],
+      watch: []
+    }
+  },
+  {
     id: 'glucalyzer',
     category: 'health',
     name: 'Glucalyzer',
@@ -1497,8 +1717,16 @@ const apps = [
     icon: 'icons/glucalyzer.jpg',
     tagline: 'CGM companion with daily scoring, meal tracking, and period analysis',
     summary: 'Glucalyzer is a companion app for continuous glucose monitors that turns HealthKit glucose readings into a personalized daily score, once it\'s learned your baseline. It charts glucose alongside meals and workouts, tracks how each meal you log affects your glucose, and reviews history session by session as sensors come and go, so trends stay accurate even across sensor changes. Two scoring modes are available: one aligned with standard diabetes-management targets, and one aimed at general metabolic health. Meals are scored by the area under the glucose curve, and the history can be scrubbed through with an interactive chart. It is laid out for iPhone Duo\'s two displays.',
+    main: [
+      'A daily glucose score measured against your own baseline',
+      'Glucose, meals and workouts in one chart',
+      'Ranks how each meal affects your glucose',
+      'Logs a meal from a photo',
+      'History by sensor, with PDF export'
+    ],
     duo: 'On the unfolded display the Scores tab shows its list on the left and the selected day\'s breakdown on the right; the history scrubber is tuned so a drag across the wide inner display moves a sensible amount of time.',
     features: [
+      { v: '2.1.0', text: 'A step-by-step guide when the on-device model does not support the device language' },
       { v: '1.0', text: 'Pulls in glucose readings, workouts, and sleep from Apple Health automatically; meals are logged by hand and factored into the score' },
       { v: '1.0', text: 'Ignores the first 12 hours after a new sensor is applied, since readings during warm-up aren\'t reliable' },
       { v: '1.0', text: 'Learns your personal baseline first, then scores each day, with a full breakdown of exactly what went into the score' },
@@ -1543,8 +1771,16 @@ const apps = [
     icon: 'icons/biometric.png',
     tagline: 'Lab result and body-composition tracker with recommended ranges, DEXA, and InBody scans',
     summary: 'BioMetric tracks lab results, body-composition scans (DEXA and InBody), and body weight over time, organized around ranges recommended by medical practitioners focused on prevention. It plots results against both your lab\'s normal range and that recommended range side by side, so you can see at a glance not just whether a result is “normal” but whether it\'s actually where you\'d want it for long-term health. Body-composition scans combine into shared charts tracking muscle mass, fat, and weight trends over time, and everything syncs automatically across your devices.',
+    main: [
+      'Lab results against the lab\'s range and a preventive one',
+      'Recognizes over 35 markers and imports spreadsheets',
+      'DEXA and InBody scans in shared charts',
+      'Body weight from Apple Health, with trends',
+      'Syncs across devices, with full export'
+    ],
     duo: 'Unfolded, the dashboard lists test categories in a sidebar and shows the selected category\'s markers beside it, with the out-of-range filter in the detail\'s toolbar. On the closed phone layout, categories stay as an accordion so several can be open at once.',
     features: [
+      { v: '1.2.0', text: 'A step-by-step guide for turning on Health access' },
       { v: '1.0', text: 'Organizes results into 9 categories: cholesterol, inflammation, blood vessel health, metabolic health, thyroid, hormones, liver, kidneys, and other markers' },
       { v: '1.0', text: 'Automatically recognizes over 35 common lab markers by name — cholesterol panels, thyroid hormones, testosterone, vitamin D, kidney and liver markers, and more' },
       { v: '1.0', text: 'Imports lab results from a spreadsheet, matching standard medical test codes automatically' },
@@ -1594,7 +1830,16 @@ const apps = [
     icon: 'icons/workouts.png',
     tagline: 'Stay on track with your cardio and resistance training goals through history visibility, gym logging and suggestions grounded in published guidance.',
     summary: 'See your last sessions, decide what comes next.</p><p>Workouts keeps your cardio and your lifting in one place, built on one idea: the best input for your next session is a clear picture of your last ones. It shows you that picture, makes suggestions grounded in published guidance for what to do next, and stays out of your way while you train. Your goals, your lifts and your schedule are yours to set.</p><p style="margin-top: 1.4em"><strong>THE FOUR TABS</strong></p><p><strong>LOG</strong> &ndash; Record a session as it happens. Pick a lift and the app shows your last session, the weight to load and a suggested next step. Tap a ring segment to log each set; a rest timer follows and tells you the next load per side, so you can set up the bar during the rest. Warm-ups are a short ladder that mostly adds plates, a plate diagram shows exactly what goes on the bar, and supersets hand you over to the other lift after every set.</p><p><strong>HISTORY</strong> &ndash; Your training at a glance. A calendar marks gym days by muscle group and your runs, rides and swims. Lifts are sorted by how long since you last trained them, with the overdue ones colored, so you can see what is due. Per lift you get estimated one-rep-max charts, weekly sets against your goal, and personal-record stars.</p><p><strong>SETTINGS</strong> &ndash; Make it yours. Choose the lifts you track, set strength targets, rest times, plates and bar weight, how soon a lift or cardio type counts as overdue, which Health workouts appear, and the colors and appearance (Light, Dark or Auto).</p><p><strong>GUIDE</strong> &ndash; An evidence-based summary, with study references, of how strength and muscle growth work: progressive overload, training close to failure, weekly volume, exercise selection and recovery, and why the big compound lifts earn their place.</p><p><strong>STRENGTH TRAINING, BUILT AROUND THE BIG FIVE</strong><br>Squat, deadlift (or Romanian deadlift), bench press, overhead press and barbell row train most of your muscles in a few lifts. The app is designed around them, and every lift keeps its own working weight, rep target, rest time and strength standard. Everything is a suggestion you can change: progression, deloads and restarts are offered when they are due and only start when you say so.</p><p><strong>CARDIO FROM APPLE HEALTH</strong><br>Runs, rides, swims and other cardio come in from Apple Health automatically. Each type shows how long ago your last workout was and what it was; runs add your recent mileage against a weekly target. Rows turn orange, then red, as they slip. Choose in Settings which kinds to follow.</p><p><strong>APPLE WATCH</strong><br>Log sets from your wrist with the same ring, rest timer and plate math. The watch records heart rate and the two devices stay in step. Finished sessions are saved to Health as strength training workouts.</p><p><strong>SIRI AND SPOKEN CUES</strong><br>Ask Siri "What\'s next in Workouts" and it names the lift that has gone longest without training, skipping any whose muscles you worked in the last 48 hours. Siri can also tell you when you last lifted or ran, the weight for your next session and where your training block stands, each in a single sentence. During a session, short cues in your AirPods mention only what changes on the bar: the plates to load at each warm-up step, the weight per side for your first set and any heavier one, and when you are done. When the next set is the same, they stay quiet.</p><p><strong>MORE</strong><br>- Warm-up ladders and plate loading for your bar and plates - A session that ramped up repeats as the same ramp next time - Deload and restart suggestions by block, approved by you - Body weight from Health alongside weekly volume - Edit past sessions; import and export your history as CSV - Sets, your training block and accepted weights sync through iCloud and survive a reinstall - Designed for iPhone Duo, with the logging screen and bar diagrams side by side when unfolded - No account, no ads, no tracking</p><p>Much more is inside. Open it, log a set, and see what it shows you next time.',
+    main: [
+      'Suggests the next weight from your last sessions',
+      'Logs sets on iPhone or Apple Watch, kept in step',
+      'Rest timer, warm-up ladder and plate diagram',
+      'Training blocks, deloads and one-rep-max charts',
+      'Runs, rides and swims from Apple Health',
+      'Answers from Siri and spoken cues'
+    ],
     features: [
+      { v: '2.6.0', text: 'Step-by-step guides for notification sounds, spoken cues, max heart rate and strength standards' },
       { v: '2.5.1', text: 'A training block climbs to the previous block\'s top set plus one increment you set, a lift can be held at sets, reps and weight you choose, and a lift behind the schedule asks whether to stay or bump one step' },
       { v: '2.5.0', text: 'The training block and the weights you accepted are kept in iCloud, so a reinstall or a new iPhone gets them back along with your history' },
       { v: '', text: 'Tracks the lifts you choose, picked from a catalog of common barbell lifts or typed in by name' },
@@ -1671,6 +1916,13 @@ const apps = [
     icon: 'icons/note4note.png',
     tagline: 'Notes that look finished while you write, kept as plain files in your own iCloud Drive',
     summary: 'Note4Note is a notes app for Mac and iPhone. You write with headings, checklists, tables, colors and pictures and only ever see the finished text, while each note is saved as an ordinary Markdown file in your iCloud Drive. Notes live in notebooks and sub-notebooks with colored letter tiles, and #tags, search, pins and a To-do view help find them again. A note can be shared with people you invite, for reading only or for changing, together with its pictures and a web page that opens in any browser. There is no account to create and no server besides iCloud.',
+    main: [
+      'Finished text while you write: headings, checklists, tables, pictures',
+      'Every note is a plain Markdown file in your iCloud Drive',
+      'Notebooks, tags, search and a To-do view',
+      'Share a note for reading or for changing',
+      'Imports from UpNote'
+    ],
     duo: 'Unfolded, the list and the open note sit side by side, the notebooks slide in from the left, and the note\'s buttons run down the right edge. Closed, it works like the iPhone app.',
     features: [
       { v: '0.6.0', text: 'A step-by-step guide for turning on iCloud Drive and for importing from UpNote' },
@@ -1721,6 +1973,13 @@ const apps = [
     icon: 'icons/nagnag.png',
     tagline: 'Recurring reminders that live on your wrist and keep nagging until you answer, plus a steps complication for the watch face.',
     summary: 'A watch-first reminder app for the things that slip.</p><p>NagNag puts a steps count on your watch face and nags you about the small recurring things: charge the watch, go for a run, get your steps in, hit the gym, drink some water, and anything else you add. Each nag can repeat a few minutes apart until you answer it, and the ones that matter can ring like an alarm.</p><p><strong>BUILT-IN NAGS</strong><br>Battery reminds you to charge before the watch runs low, with morning and evening checks. Run only nags when your last run was too long ago, and skips itself when Apple Weather says it is raining. Steps tells you where you stand for the day. Gym and Hydrate keep the habits going.</p><p><strong>YOUR OWN NAGS</strong><br>Daily, on chosen weekdays, monthly by date or by weekday (the first Monday, the last Friday), several times a day, or once as a one-time alarm. Tap Done when you got to it early and the next alert is skipped.</p><p><strong>QUIET HOURS</strong><br>Nothing alerts at night; anything due then comes in the morning instead. A nag that went off while the watch was on its charger comes again once it is off.</p><p><strong>ONE LIST, TWO DEVICES</strong><br>Edit the list on the watch or the iPhone and the other follows. The watch does all the nagging, so nothing ever alerts twice, and the iPhone keeps the list in iCloud so it survives a reinstall.',
+    main: [
+      'Repeats a reminder until you answer it',
+      'Battery, Run, Steps, Gym and Hydrate nags built in',
+      'Your own nags: daily, weekly, monthly or once',
+      'Important ones ring like an alarm',
+      'Steps on the watch face, and quiet hours at night'
+    ],
     features: [
       { v: '1.5.0', text: 'While the watch is on its charger, its nags come on the iPhone, and the ones with Alarm on ring there as a real alarm' },
       { v: '1.5.0', text: 'Running snoozes sit on top of the watch list, counting down to when they come back' },
@@ -1817,7 +2076,8 @@ function renderCards() {
     home: 'grid-home',
     networking: 'grid-networking',
     health: 'grid-health',
-    notes: 'grid-notes'
+    notes: 'grid-notes',
+    files: 'grid-files'
   };
 
   apps.forEach((app, index) => {
@@ -1900,6 +2160,10 @@ function openModal(index) {
       <h3>Overview</h3>
       <p>${app.summary}</p>
     </div>
+    ${app.main ? `<div class="modal-section">
+      <h3>Main features</h3>
+      <ul class="main-list">${app.main.map(t => `<li>${glyph('check')}<span>${t}</span></li>`).join('')}</ul>
+    </div>` : ''}
 
     <hr class="divider">
     ${duoHTML}
@@ -1911,7 +2175,7 @@ function openModal(index) {
     <hr class="divider">
 
     <div class="modal-section">
-      <h3>Features</h3>
+      <h3>All features by version</h3>
       <p class="features-note">Newest first, by the version each one arrived in.</p>
       ${featuresHTML}
     </div>
