@@ -118,8 +118,7 @@
     .c-home { background: var(--amber); }
     .c-networking { background: var(--slate); }
     .c-health { background: var(--violet); }
-    .c-notes { background: #3a5f8f; }
-    .c-files { background: #2458ca; }
+    .c-productivity { background: #2458ca; }
 
     /* ── Layout: the sidebar and the page, as in ShelfSpoken's main window ── */
     .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
@@ -534,12 +533,11 @@
     <div class="label">Categories</div>
     <div class="places">
       <a class="place" href="#cat-audio"><span class="badge c-audio"><svg class="gl"><use href="#g-waveform"/></svg></span>Audiobook &amp; Audio<span class="n" data-count="audio"></span></a>
-      <a class="place" href="#cat-finance"><span class="badge c-finance"><svg class="gl"><use href="#g-card"/></svg></span>Finance &amp; Data<span class="n" data-count="finance"></span></a>
       <a class="place" href="#cat-home"><span class="badge c-home"><svg class="gl"><use href="#g-house"/></svg></span>Home Automation &amp; Energy<span class="n" data-count="home"></span></a>
       <a class="place" href="#cat-networking"><span class="badge c-networking"><svg class="gl"><use href="#g-shield"/></svg></span>Networking &amp; Privacy<span class="n" data-count="networking"></span></a>
-      <a class="place" href="#cat-health"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health<span class="n" data-count="health"></span></a>
-      <a class="place" href="#cat-notes"><span class="badge c-notes"><svg class="gl"><use href="#g-note"/></svg></span>Notes &amp; Writing<span class="n" data-count="notes"></span></a>
-      <a class="place" href="#cat-files"><span class="badge c-files"><svg class="gl"><use href="#g-panes"/></svg></span>Files &amp; Utilities<span class="n" data-count="files"></span></a>
+      <a class="place" href="#cat-health"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health &amp; Wellness<span class="n" data-count="health"></span></a>
+      <a class="place" href="#cat-productivity"><span class="badge c-productivity"><svg class="gl"><use href="#g-check"/></svg></span>Productivity<span class="n" data-count="productivity"></span></a>
+      <a class="place" href="#cat-finance"><span class="badge c-finance"><svg class="gl"><use href="#g-card"/></svg></span>Finance &amp; Data<span class="n" data-count="finance"></span></a>
     </div>
   </nav>
 
@@ -573,11 +571,6 @@
       <div class="grid" id="grid-audio"></div>
     </section>
 
-    <section class="category" id="cat-finance">
-      <h2 class="category-label"><span class="badge c-finance"><svg class="gl"><use href="#g-card"/></svg></span>Finance &amp; Data<span class="n" data-count="finance"></span></h2>
-      <div class="grid" id="grid-finance"></div>
-    </section>
-
     <section class="category" id="cat-home">
       <h2 class="category-label"><span class="badge c-home"><svg class="gl"><use href="#g-house"/></svg></span>Home Automation &amp; Energy<span class="n" data-count="home"></span></h2>
       <div class="grid" id="grid-home"></div>
@@ -589,18 +582,18 @@
     </section>
 
     <section class="category" id="cat-health">
-      <h2 class="category-label"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health<span class="n" data-count="health"></span></h2>
+      <h2 class="category-label"><span class="badge c-health"><svg class="gl"><use href="#g-heart"/></svg></span>Health &amp; Wellness<span class="n" data-count="health"></span></h2>
       <div class="grid" id="grid-health"></div>
     </section>
 
-    <section class="category" id="cat-notes">
-      <h2 class="category-label"><span class="badge c-notes"><svg class="gl"><use href="#g-note"/></svg></span>Notes &amp; Writing<span class="n" data-count="notes"></span></h2>
-      <div class="grid" id="grid-notes"></div>
+    <section class="category" id="cat-productivity">
+      <h2 class="category-label"><span class="badge c-productivity"><svg class="gl"><use href="#g-check"/></svg></span>Productivity<span class="n" data-count="productivity"></span></h2>
+      <div class="grid" id="grid-productivity"></div>
     </section>
 
-    <section class="category" id="cat-files">
-      <h2 class="category-label"><span class="badge c-files"><svg class="gl"><use href="#g-panes"/></svg></span>Files &amp; Utilities<span class="n" data-count="files"></span></h2>
-      <div class="grid" id="grid-files"></div>
+    <section class="category" id="cat-finance">
+      <h2 class="category-label"><span class="badge c-finance"><svg class="gl"><use href="#g-card"/></svg></span>Finance &amp; Data<span class="n" data-count="finance"></span></h2>
+      <div class="grid" id="grid-finance"></div>
     </section>
 
     <footer>
@@ -638,8 +631,7 @@ const appVersions = {
   siftit: [{ label: '', version: '1.2.0' }],
   vaulta: [{ label: '', version: '1.2.0' }],
   eightsleep: [{ label: '', version: '1.1.0' }],
-  sunkeeper: [{ label: '', version: '1.15.0' }],
-  wattsup: [{ label: '', version: '1.26.0' }],
+  wattsup: [{ label: '', version: '1.26.0' }, { label: 'SunKeeper', version: '1.15.0' }],
   firewatch: [{ label: '', version: '1.3.0' }],
   e2drive: [{ label: '', version: '1.10.1' }],
   argus: [{ label: '', version: '2.2.0' }],
@@ -1151,205 +1143,6 @@ const apps = [
     hidden: true
   },
   {
-    id: 'siftit',
-    category: 'finance',
-    name: 'SiftIt',
-    platform: 'Mac · iPhone · iPhone Duo',
-    devices: ['mac', 'iphone', 'duo'],
-    icon: 'icons/siftit.jpeg',
-    tagline: 'Detect and track recurring expenses from bank CSV imports',
-    summary: 'SiftIt scans your bank statement exports and automatically finds your recurring subscriptions and bills, no need to enter anything by hand. It looks for charges that repeat on a regular schedule — weekly, monthly, yearly, and so on — at a consistent amount, and sorts them into subscriptions versus one-off purchases. You can add notes, links, and renewal dates to anything it finds, and track your credit cards\' expiration dates alongside them. Everything stays on your device — nothing is sent anywhere.',
-    main: [
-      'Finds subscriptions and recurring bills in bank statements',
-      'Reads CSV exports from over 20 banks and cards',
-      'Recognizes schedules from every two weeks to once a year',
-      'Notes, links and renewal dates for every charge',
-      'Tracks credit cards and when they expire'
-    ],
-    duo: 'The transaction table is eleven columns wide, wider than any iPhone, so it now scrolls sideways with every column intact instead of clipping the first and last columns off both edges of the inner display.',
-    features: [
-      { v: '1.0', text: 'Reads CSV exports from over 20 different banks and credit cards automatically, without needing a specific format' },
-      { v: '1.0', text: 'Recognizes five billing schedules: biweekly, monthly, quarterly, twice a year, and yearly' },
-      { v: '1.0', text: 'Finds the longest run of matching charges on a consistent schedule, even with some gaps or irregular dates' },
-      { v: '1.0', text: 'Tolerant of small date shifts, like a bill landing a few days early or late, or a different day count at month-end' },
-      { v: '1.0', text: 'Charges at a nearly fixed price are flagged as subscriptions; those that vary more, like utility bills, are flagged as variable recurring charges' },
-      { v: '1.0', text: 'Filters out one-off Amazon purchases while still catching Amazon Prime and other Amazon subscriptions' },
-      { v: '1.0', text: 'Six views: All, Subscriptions, Other, Ignored, Cancelled, and the raw imported transactions' },
-      { v: '1.0', text: 'A sortable table of every recurring charge — description, type, amount, yearly total, renewal date, account, and notes' },
-      { v: '1.0', text: 'Expand any row to see every individual transaction that made up the detected pattern' },
-      { v: '1.0', text: 'Add a link, a note, or mark something as ignored or cancelled for any recurring charge' },
-      { v: '1.0', text: 'Tracks your credit cards\' names, last four digits, and expiration dates, and flags any charge tied to a card that\'s about to expire' },
-      { v: '1.1.0', text: 'Credit-card details are shared with Vaulta through an App Group, so each card is entered once' },
-      { v: '1.1.0', text: 'Export your data to CSV into any folder you choose; a JSON backup can be exported and restored from Settings' },
-      { v: '1.1.0', text: 'Runs on iPhone as well as Mac, and the wide transaction table scrolls sideways on iPhone Duo' },
-      { v: '1.2.0', text: 'When a bank replaces a card, the old number stays linked to the account, so charges and subscriptions on either number count as one account' },
-      { v: '1.0', text: 'A built-in help guide walks through the app (Help → SiftIt Help)' }
-    ],
-    tech: 'SwiftUI · Multiplatform · Dynamic Programming · JSON persistence · App Group · XcodeGen',
-    screenshots: {
-      mac: ['screenshots/siftit/siftit.png'],
-      iphone: [
-        'screenshots/siftit/01-recurring-charges.png',
-        'screenshots/siftit/02-charges-with-source-transactions.png'
-      ],
-      duo: ['screenshots/siftit/01-recurring-charges-inner-display.png'],
-      watch: []
-    }
-  },
-  {
-    id: 'vaulta',
-    category: 'finance',
-    name: 'Vaulta',
-    platform: 'iPhone · iPhone Duo · Mac',
-    devices: ['mac', 'iphone', 'duo'],
-    icon: 'icons/vaulta.png',
-    tagline: 'Warranty and inventory tracker with AI-powered receipt extraction',
-    summary: 'Vaulta keeps track of warranties and receipts for everything you own. Scan or photograph a receipt and it reads the details automatically (item, price, tax and total) using a mix of built-in text recognition and AI, checked against each other so mistakes get caught. It works out when each item\'s manufacturer and extended warranty expires, and keeps a separate inventory of belongings with their own photos and notes, synced across your devices. Siri and Shortcuts can add a purchase from a receipt, add and look up inventory items, and check or update a warranty.',
-    main: [
-      'Reads receipts from the camera, photos or files',
-      'Works out when each warranty ends, extended ones included',
-      'Inventory of belongings with photos and notes',
-      'Add and look up items with Siri and Shortcuts',
-      'Syncs through iCloud, with full export and import'
-    ],
-    duo: 'Inventory shows a list and its detail side by side when there is room for two columns (the unfolded inner display), and a push-style list on the closed outer display; tapping an inventory row now opens it everywhere.',
-    features: [
-      { v: '1.0', text: 'Add a receipt by scanning it with the camera, picking a photo, choosing a file, or sharing it in from another app' },
-      { v: '1.0', text: 'Reads receipt text automatically, cross-checking a fast built-in scan against an AI reading (on-device first, with a cloud AI as backup) so mistakes get caught rather than trusted blindly' },
-      { v: '1.0', text: 'When the two readings disagree, the more literal text-based reading always wins for tax and total amounts, to avoid AI guesswork on money figures' },
-      { v: '1.0', text: 'A sanity check rejects AI-guessed totals or tax amounts that look implausible for the item price, falling back to the plain text reading instead' },
-      { v: '1.0', text: 'Stores item name, merchant, date, price, card used, tax, total, notes, and the receipt itself for every purchase' },
-      { v: '1.0', text: 'Manufacturer warranty length is configurable per item, with the expiry date calculated automatically from the purchase date' },
-      { v: '1.0', text: 'Tracks four kinds of extended warranty: credit-card coverage, a store plan, a purchased plan, or a service contract — with contact details for service contracts' },
-      { v: '1.0', text: 'Shows whichever warranty, manufacturer or extended, actually covers the item longer' },
-      { v: '1.0', text: 'A separate inventory list tracks other belongings with their own photo, price, and notes, warranty or not' },
-      { v: '1.0', text: 'Syncs privately and automatically across your devices via iCloud; data can be exported without losing precision on dollar amounts' },
-      { v: '1.0', text: 'A table view with a detail panel on Mac; a standard list-based layout on iPhone' },
-      { v: '1.1.0', text: 'Siri and Shortcuts through App Intents: add a purchase from a receipt, add and look up inventory items, check warranty status and update warranties' },
-      { v: '1.1.0', text: 'Inventory has its own add and detail screens, and purchases can be edited after the fact' },
-      { v: '1.1.0', text: 'Reads service contracts as well as receipts, with a debug view showing exactly what was extracted' },
-      { v: '1.1.0', text: 'Receipt PDFs and images are compressed on import with a before-and-after preview, skipping files that would not shrink' },
-      { v: '1.1.0', text: 'Export and import the whole database from Settings; the warranty list has an inspector panel on Mac, and the share extension accepts plain text as well as files' },
-      { v: '1.1.0', text: 'iPhone Duo: inventory splits into list and detail on the unfolded display' },
-      { v: '1.2.0', text: 'The card list from SiftIt reaches the iPhone through iCloud, and a purchase made with a since-replaced card also shows the account\'s current card' }
-    ],
-    tech: 'SwiftData · CloudKit · Vision · FoundationModels · URLSession · Keychain · Mac Catalyst · Share Extension · XcodeGen',
-    screenshots: {
-      mac: [],
-      iphone: [],
-      duo: ['screenshots/vaulta/01-warranties-outer-display.png', 'screenshots/vaulta/02-warranty-beside-its-detail-inner-display.png'],
-      watch: []
-    }
-  },
-  {
-    id: 'eightsleep',
-    category: 'finance',
-    name: 'SleepAlyzer',
-    platform: 'macOS',
-    devices: ['mac'],
-    icon: null,
-    iconEmoji: '😴',
-    iconGradient: 'linear-gradient(135deg, #1a1a2e, #16213e)',
-    tagline: 'Eight Sleep data explorer with trend charts and a nightly recovery score',
-    summary: 'SleepAlyzer imports data from an Eight Sleep smart mattress and turns it into an easy-to-read picture of sleep quality. It charts resting heart rate and heart rate variability over time, and scores each night out of 100 based on how well heart rate dipped and recovered during sleep, compared against an ideal recovery pattern. Scores and trends can be reviewed night by night or across weeks, months, and years, and everything can be exported to a spreadsheet. (SleepAlyzer was previously called JSONtoCSV, back when exporting to a spreadsheet was its only job.)',
-    main: [
-      'Imports Eight Sleep data by drag and drop',
-      'Scores each night from 0 to 100 by how the heart rate recovers',
-      'Heart rate and variability trends from one night to years',
-      'Shows how every score was worked out',
-      'Exports everything to a spreadsheet'
-    ],
-    features: [
-      { v: '', text: 'Imports Eight Sleep\'s exported data files, handling older and newer export formats automatically' },
-      { v: '', text: 'Saves every imported night locally and avoids importing the same night twice' },
-      { v: '', text: 'Summarizes each night\'s minimum, average, and maximum heart rate, plus heart rate variability and total sleep time' },
-      { v: '', text: 'Smoothed trend charts of heart rate over time, viewable across a single night, a week, a month, six months, a year, or your entire history' },
-      { v: '', text: 'A 0–100 recovery score for each night, based on how deep your heart rate dipped during sleep, when it dipped, and how closely it followed a healthy recovery pattern' },
-      { v: '', text: 'The score compares your night against an idealized recovery curve: heart rate settling to its lowest point around the middle of the night, then gradually recovering by wake time' },
-      { v: '', text: 'Nights are graded Good, Fair, or Poor, shown as color-coded dots on the trend chart' },
-      { v: '', text: 'A detailed view of any single night: the full heart-rate trace, a smoothed version of it, and the ideal curve for comparison, with hover details' },
-      { v: '', text: 'Shows exactly how each night\'s score was calculated — where the dip happened, how deep it was, and how closely it matched the ideal pattern' },
-      { v: '', text: 'Uses your Apple Health resting heart rate as the daytime baseline for scoring, when available' },
-      { v: '', text: 'Exports the full dataset to a spreadsheet, with all times converted to your local time zone' },
-      { v: '', text: 'Import and export both available from the File menu, plus drag-and-drop; separate windows for import, trend charts, and night-by-night detail' }
-    ],
-    tech: 'Swift Charts · HealthKit · EWMA · Piecewise-quadratic curve fitting · JSON · @FocusedObject · XcodeGen',
-    screenshots: {
-      mac: [],
-      iphone: [],
-      duo: [],
-      watch: []
-    }
-  },
-  {
-    id: 'sunkeeper',
-    category: 'home',
-    name: 'SunKeeper',
-    platform: 'macOS',
-    devices: ['mac'],
-    icon: null,
-    iconEmoji: '☀️',
-    iconGradient: 'linear-gradient(135deg, #f7971e, #ffd200)',
-    tagline: 'Tesla Powerwall monitoring daemon with HomeKit sponge load control',
-    summary: 'SunKeeper is a background Mac app that keeps constant watch over a home Tesla Powerwall solar and battery system. It checks in every minute for live power, battery level, and grid status, and separately fills in each day\'s full history so nothing is missed if the Mac was ever off. It looks ahead at the next day\'s solar forecast, and if a shortfall is expected, it can automatically switch off configured smart-plug devices to save battery for essentials. All of this live data is shared with the WattsUpHome app on your phone.',
-    main: [
-      'Records solar, battery and grid every minute',
-      'Plans the day\'s battery reserve from the solar forecast',
-      'Switches off chosen devices before sunset when the battery runs short',
-      'Finds and fills gaps in the energy history',
-      'Feeds live data to WattsUpHome'
-    ],
-    features: [
-      { v: '1.15.0', text: 'A step-by-step guide for getting missing API tokens onto a new Mac' },
-      { v: '1.0', text: 'Runs quietly in the Mac menu bar, with full access to HomeKit for controlling smart-home devices' },
-      { v: '1.0', text: 'Checks in with the Powerwall every minute for live power flow, battery charge, grid status, and today\'s energy totals' },
-      { v: '1.0', text: 'Keeps a detailed local history of every reading, at both a minute-by-minute and longer-term summary level' },
-      { v: '1.1.0', text: 'Automatically fills in any missing days of history, resuming exactly where it left off if the Mac was ever off or asleep' },
-      { v: '1.1.0', text: 'Built-in tools check the saved history for gaps or errors and can automatically repair them' },
-      { v: '1.0', text: 'Writes a running energy history file that the WattsUpHome phone app reads for its charts' },
-      { v: '1.0', text: 'Fetches the next day\'s solar forecast several times a day, adjusted separately for morning and evening shading from nearby obstructions' },
-      { v: '1.0', text: 'Shares all of this live data with the WattsUpHome app in real time' },
-      { v: '1.11.0', text: 'Safety catch at sunset: once a day, at the start of the last solar half hour, it switches off any configured sponge-load plug that is on, and a banner says which' },
-      { v: '1.0', text: 'Simple settings screen for account tokens, site selection, shading adjustments, and which devices to switch off automatically' },
-      { v: '1.0', text: 'Recovers gracefully from the Mac sleeping or losing network connection, without missing readings' },
-      { v: '1.0', text: 'One-click backup and restore of all settings and history — account tokens, site IDs, shading adjustments, and device choices' },
-      { v: '1.1.0', text: '“Quit for Upgrade…” stops the daemon safely in one click so a new version can replace it' },
-      { v: '1.1.0', text: '“Recover Missing Days” re-fetches just the days that are missing from the history' },
-      { v: '1.1.0', text: 'Notices when Tesla\'s access token has expired and flags it so WattsUpHome can tell you, rather than failing silently' },
-      { v: '1.1.0', text: 'Optional second-site solar-export tracking, off by default' },
-      { v: '1.2.0', text: 'Powerwall settings from the ☀️ menu and from WattsUpHome: Self-Powered or Savings, Backup Reserve, Hold at current charge, Max Backup for 1 to 72 hours, and Storm Watch, each confirmed against the Powerwall or reported with Tesla\'s reason' },
-      { v: '1.3.0', text: 'Service tokens are kept in iCloud Keychain, so a new Mac picks them up, and everything the daemon prints also goes to a log file you can follow over SSH' },
-      { v: '1.3.3', text: 'A daily Backup Reserve plan with a battery target for the afternoon, and the Powerwall mode chosen automatically during the day' },
-      { v: '1.4.0', text: 'Manual pauses every automatic Powerwall command while SunKeeper keeps planning and logs what it would do. The battery aims for a sunset target, carrying over to the next evening when tomorrow\'s sun will fall short' },
-      { v: '1.6.0', text: 'A minute-by-minute Powerwall observation log, which notes when the battery and the grid are working against each other' },
-      { v: '1.6.1', text: 'Run Powerwall test steps through each mode and reserve setting and then puts the old settings back' },
-      { v: '1.8.0', text: 'The day\'s plan: a short day gets a boost, and a day with sun to spare says how many kWh would be curtailed and from when, with loads to use it' },
-      { v: '1.9.0', text: 'Data reaches the phone, iPad and Mac through CloudKit within seconds, changes come back as a push, and SunKeeper sends the battery alerts itself, so they arrive with the apps closed' },
-      { v: '1.10.0', text: 'The phone\'s Energy message says only whether you need to act, with the amount to add or take off, recalculated every minute' },
-      { v: '1.12.0', text: 'Logs both thermostats every minute, so WattsUpHome can see whether the furnace runs less on heater mornings' },
-      { v: '1.12.1', text: 'A failed Powerwall change no longer lingers: once the Powerwall reports the setting that was asked for, every device shows it as confirmed' },
-      { v: '1.12.2', text: 'The monitoring loop stays running when it wakes from sleep; timers and async continuations now fire reliably on a headless Mac with no display' },
-      { v: '1.12.3', text: 'The monitoring loop stays running when iCloud needs to re-download the history file — the read now happens in the background, so a slow iCloud sync can\'t stall the daemon' },
-      { v: '1.12.3', text: 'Sponge-load plugs switch off once the solar forecast drops below the live home draw after 15:00, so a heater left on won\'t run on the battery through Part-Peak and Peak' },
-      { v: '1.12.6', text: 'On a cloudy day SunKeeper switches the Powerwall to Savings and raises its Backup Reserve above the afternoon target, so the battery keeps taking solar until it gets there' },
-      { v: '1.12.7', text: 'Reads energy-monitoring smart plugs through HomeKit every minute and keeps a per-plug history' },
-      { v: '1.12.7', text: 'Tracks the extra power the furnace or A/C draws while it runs, with a daily total' },
-      { v: '1.12.7', text: 'A test button on each automatically switched device, and monitoring that keeps running when an iCloud file is slow to respond' },
-      { v: '1.14.0', text: 'Sets the afternoon battery target from the average of recent evenings, and starts the final charge as late as the target allows so less solar goes to waste' },
-      { v: '1.14.0', text: 'Keeps a history of a light, its motion sensor and the Home automations behind it, to find out why a light stayed on' },
-      { v: '1.13.0', text: 'Stops charging the Powerwall at 80% in the morning and decides after midday, from the forecast, whether to fill it up or keep room for the afternoon sun' },
-      { v: '1.12.8', text: 'On a short day the Powerwall stays in Savings until the afternoon, a watchdog steps in if the battery discharges when it should be charging, and the afternoon target accounts for how tomorrow will actually charge' },
-      { v: '1.12.8', text: 'Recognises when the Powerwall is calibrating its battery and stops working against it until it is done' }
-    ],
-    tech: 'Mac Catalyst · AppKit · NSStatusItem · HomeKit · SwiftData · NSUbiquitousKeyValueStore · Teslemetry API · Solcast API',
-    screenshots: {
-      mac: [],
-      iphone: [],
-      duo: [],
-      watch: []
-    }
-  },
-  {
     id: 'wattsup',
     category: 'home',
     name: 'WattsUpHome',
@@ -1357,13 +1150,14 @@ const apps = [
     devices: ['mac', 'iphone', 'duo'],
     icon: 'icons/wattsup.png',
     tagline: 'Home control hub for energy, HomeKit and theater, with a morning brief and alarms that ring on silent',
-    summary: 'WattsUpHome is a home control app for iPhone, iPad and Mac that brings home theater control, smart-home devices, security cameras and real-time solar and battery data (fed live from SunKeeper) into one dashboard, with charts of daily, monthly and yearly production. Sunbreak is its morning briefing: it greets you by name, estimates when the marine layer will burn off, reads out today\'s and the coming days\' calendar and reminders (holidays and birthdays by name), and sets alarms for appointments that ring even on silent, with snooze choices on the Lock Screen and in the Dynamic Island. Energy accounting includes PG&E NEM 2.0 true-up tracking with a cash-versus-value break-even. On iPhone Duo every tab gets a second pane when unfolded.',
+    summary: 'WattsUpHome is a home control app for iPhone, iPad and Mac that brings home theater control, smart-home devices, security cameras and real-time solar and battery data (fed live by SunKeeper) into one dashboard, with charts of daily, monthly and yearly production. Sunbreak is its morning briefing: it greets you by name, estimates when the marine layer will burn off, reads out today\'s and the coming days\' calendar and reminders (holidays and birthdays by name), and sets alarms for appointments that ring even on silent, with snooze choices on the Lock Screen and in the Dynamic Island. Energy accounting includes PG&E NEM 2.0 true-up tracking with a cash-versus-value break-even. On iPhone Duo every tab gets a second pane when unfolded. SunKeeper is its daemon extension, a menu-bar app meant to run 24/7 on an always-on Mac: it reads the Powerwall every minute, keeps the energy history, plans the battery around the solar forecast, switches off chosen devices when the battery runs short, and sends the alerts even with the apps closed.',
     main: [
       'Lights, scenes, thermostats, cameras and home theater in one place',
       'Live solar, battery and grid data, with history charts',
       'Powerwall controls and net-metering costs',
       'Sunbreak: a spoken morning brief with weather and calendar',
-      'Alarms for appointments that ring even on silent'
+      'Alarms for appointments that ring even on silent',
+      'SunKeeper, its 24/7 daemon on an always-on Mac, records energy and manages the Powerwall'
     ],
     duo: 'Unfolded, each tab gets a second pane: the theater controls fill their half beside the device tiles, and both camera feeds stay upright. The theater screen scrolls on a display too short for the whole column, so nothing is out of reach.',
     features: [
@@ -1432,9 +1226,49 @@ const apps = [
       { v: '1.19.2', text: 'Morning brief settings and hidden entries are kept in iCloud and shared across devices' },
       { v: '1.19.2', text: 'Entries hidden in the brief are left out of the dashboard calendar too' },
       { v: '1.19.1', text: 'Camera tiles show a fresh picture as soon as the tab opens' },
-      { v: '1.19.1', text: 'The morning brief opens in its own tab and keeps the other tabs in reach' }
+      { v: '1.19.1', text: 'The morning brief opens in its own tab and keeps the other tabs in reach' },
+      { v: 'SunKeeper 1.15.0', text: 'A step-by-step guide for getting missing API tokens onto a new Mac' },
+      { v: 'SunKeeper 1.0', text: 'Runs quietly in the Mac menu bar, with full access to HomeKit for controlling smart-home devices' },
+      { v: 'SunKeeper 1.0', text: 'Checks in with the Powerwall every minute for live power flow, battery charge, grid status, and today\'s energy totals' },
+      { v: 'SunKeeper 1.0', text: 'Keeps a detailed local history of every reading, at both a minute-by-minute and longer-term summary level' },
+      { v: 'SunKeeper 1.1.0', text: 'Automatically fills in any missing days of history, resuming exactly where it left off if the Mac was ever off or asleep' },
+      { v: 'SunKeeper 1.1.0', text: 'Built-in tools check the saved history for gaps or errors and can automatically repair them' },
+      { v: 'SunKeeper 1.0', text: 'Writes a running energy history file that the WattsUpHome phone app reads for its charts' },
+      { v: 'SunKeeper 1.0', text: 'Fetches the next day\'s solar forecast several times a day, adjusted separately for morning and evening shading from nearby obstructions' },
+      { v: 'SunKeeper 1.0', text: 'Shares all of this live data with the WattsUpHome app in real time' },
+      { v: 'SunKeeper 1.11.0', text: 'Safety catch at sunset: once a day, at the start of the last solar half hour, it switches off any configured sponge-load plug that is on, and a banner says which' },
+      { v: 'SunKeeper 1.0', text: 'Simple settings screen for account tokens, site selection, shading adjustments, and which devices to switch off automatically' },
+      { v: 'SunKeeper 1.0', text: 'Recovers gracefully from the Mac sleeping or losing network connection, without missing readings' },
+      { v: 'SunKeeper 1.0', text: 'One-click backup and restore of all settings and history — account tokens, site IDs, shading adjustments, and device choices' },
+      { v: 'SunKeeper 1.1.0', text: '“Quit for Upgrade…” stops the daemon safely in one click so a new version can replace it' },
+      { v: 'SunKeeper 1.1.0', text: '“Recover Missing Days” re-fetches just the days that are missing from the history' },
+      { v: 'SunKeeper 1.1.0', text: 'Notices when Tesla\'s access token has expired and flags it so WattsUpHome can tell you, rather than failing silently' },
+      { v: 'SunKeeper 1.1.0', text: 'Optional second-site solar-export tracking, off by default' },
+      { v: 'SunKeeper 1.2.0', text: 'Powerwall settings from the ☀️ menu and from WattsUpHome: Self-Powered or Savings, Backup Reserve, Hold at current charge, Max Backup for 1 to 72 hours, and Storm Watch, each confirmed against the Powerwall or reported with Tesla\'s reason' },
+      { v: 'SunKeeper 1.3.0', text: 'Service tokens are kept in iCloud Keychain, so a new Mac picks them up, and everything the daemon prints also goes to a log file you can follow over SSH' },
+      { v: 'SunKeeper 1.3.3', text: 'A daily Backup Reserve plan with a battery target for the afternoon, and the Powerwall mode chosen automatically during the day' },
+      { v: 'SunKeeper 1.4.0', text: 'Manual pauses every automatic Powerwall command while SunKeeper keeps planning and logs what it would do. The battery aims for a sunset target, carrying over to the next evening when tomorrow\'s sun will fall short' },
+      { v: 'SunKeeper 1.6.0', text: 'A minute-by-minute Powerwall observation log, which notes when the battery and the grid are working against each other' },
+      { v: 'SunKeeper 1.6.1', text: 'Run Powerwall test steps through each mode and reserve setting and then puts the old settings back' },
+      { v: 'SunKeeper 1.8.0', text: 'The day\'s plan: a short day gets a boost, and a day with sun to spare says how many kWh would be curtailed and from when, with loads to use it' },
+      { v: 'SunKeeper 1.9.0', text: 'Data reaches the phone, iPad and Mac through CloudKit within seconds, changes come back as a push, and SunKeeper sends the battery alerts itself, so they arrive with the apps closed' },
+      { v: 'SunKeeper 1.10.0', text: 'The phone\'s Energy message says only whether you need to act, with the amount to add or take off, recalculated every minute' },
+      { v: 'SunKeeper 1.12.0', text: 'Logs both thermostats every minute, so WattsUpHome can see whether the furnace runs less on heater mornings' },
+      { v: 'SunKeeper 1.12.1', text: 'A failed Powerwall change no longer lingers: once the Powerwall reports the setting that was asked for, every device shows it as confirmed' },
+      { v: 'SunKeeper 1.12.2', text: 'The monitoring loop stays running when it wakes from sleep; timers and async continuations now fire reliably on a headless Mac with no display' },
+      { v: 'SunKeeper 1.12.3', text: 'The monitoring loop stays running when iCloud needs to re-download the history file — the read now happens in the background, so a slow iCloud sync can\'t stall the daemon' },
+      { v: 'SunKeeper 1.12.3', text: 'Sponge-load plugs switch off once the solar forecast drops below the live home draw after 15:00, so a heater left on won\'t run on the battery through Part-Peak and Peak' },
+      { v: 'SunKeeper 1.12.6', text: 'On a cloudy day SunKeeper switches the Powerwall to Savings and raises its Backup Reserve above the afternoon target, so the battery keeps taking solar until it gets there' },
+      { v: 'SunKeeper 1.12.7', text: 'Reads energy-monitoring smart plugs through HomeKit every minute and keeps a per-plug history' },
+      { v: 'SunKeeper 1.12.7', text: 'Tracks the extra power the furnace or A/C draws while it runs, with a daily total' },
+      { v: 'SunKeeper 1.12.7', text: 'A test button on each automatically switched device, and monitoring that keeps running when an iCloud file is slow to respond' },
+      { v: 'SunKeeper 1.14.0', text: 'Sets the afternoon battery target from the average of recent evenings, and starts the final charge as late as the target allows so less solar goes to waste' },
+      { v: 'SunKeeper 1.14.0', text: 'Keeps a history of a light, its motion sensor and the Home automations behind it, to find out why a light stayed on' },
+      { v: 'SunKeeper 1.13.0', text: 'Stops charging the Powerwall at 80% in the morning and decides after midday, from the forecast, whether to fill it up or keep room for the afternoon sun' },
+      { v: 'SunKeeper 1.12.8', text: 'On a short day the Powerwall stays in Savings until the afternoon, a watchdog steps in if the battery discharges when it should be charging, and the afternoon target accounts for how tomorrow will actually charge' },
+      { v: 'SunKeeper 1.12.8', text: 'Recognises when the Powerwall is calibrating its battery and stops working against it until it is done' }
     ],
-    tech: 'HomeKit · NSUbiquitousKeyValueStore · WeatherKit · EventKit · MapKit · AVSpeechSynthesizer · Swift Charts · NWConnection · ActivityKit · Mac Catalyst',
+    tech: 'HomeKit · NSUbiquitousKeyValueStore · WeatherKit · EventKit · MapKit · AVSpeechSynthesizer · Swift Charts · NWConnection · ActivityKit · Mac Catalyst · CloudKit · SwiftData · Teslemetry API · Solcast API',
     screenshots: {
       mac: ['screenshots/wattsup/01-dashboard-energy-cameras-home-and-calendar.png'],
       iphone: [
@@ -1636,110 +1470,6 @@ const apps = [
     }
   },
   {
-    id: 'pane2pane',
-    category: 'files',
-    name: 'Pane2Pane',
-    platform: 'macOS',
-    devices: ['mac'],
-    icon: 'icons/pane2pane.png',
-    tagline: 'Dual-pane file manager for copying, moving and comparing files side by side',
-    summary: 'Pane2Pane shows two folders side by side, with tabs in each pane, so files go from one place to the other in a keystroke. Every copy and move runs in the background with progress, undo and a log, and a half-finished copy never leaves a broken file behind. It previews audio, video, text, tables, Markdown and e-books with the space bar, syncs folders, renames in bulk, handles archives and shows where disk space has gone. It runs on Intel and Apple silicon Macs with macOS Sequoia or later.',
-    main: [
-      'Two folders side by side, with tabs',
-      'Copies and moves with progress, undo and a log',
-      'Quick View for audio, video, tables, Markdown and e-books',
-      'Folder sync and bulk renaming, both with a preview',
-      'Disk Analyzer, archives and App Deleter'
-    ],
-    features: [
-      { v: '1.1.0', text: 'Copies files and folders into IDrive e2 buckets through E2Drive' },
-      { v: '1.0.3', text: 'Folders on a shared drive update by themselves when another computer changes them' },
-      { v: '1.0.3', text: 'A refused move or delete explains how to get the permission, step by step' },
-      { v: '1.0.2', text: 'Runs on Intel Macs and macOS Sequoia as well as macOS 26' },
-      { v: '1.0.2', text: 'Where macOS needs a permission, Show Me How walks through the settings step by step' },
-      { v: '1.0.1', text: 'Settings in a sidebar with search and cards, and a tooltip on every button' },
-      { v: '1.0.0', text: 'Sidebar editor: put the sections in any order and hide the ones you never use' },
-      { v: '0.6.0', text: 'Disk Analyzer: scan a disk or folder, see it as a sunburst and in columns, find the biggest files and clear them out, and free up purgeable space' },
-      { v: '0.6.0', text: 'Every sidebar section folds away, and a help guide with search covers the whole app' },
-      { v: '0.5.0', text: 'Sync two folders one way or both ways, with a preview of every change before it happens' },
-      { v: '0.5.0', text: 'Multi-Rename with rules you can save, and saved syncs and renames one click away in the sidebar' },
-      { v: '0.5.0', text: 'Compress to zip, 7z or tar, with a password for zip; extract, or open an archive like a read-only folder' },
-      { v: '0.5.0', text: 'Favorites in groups with icons and colors, workspaces that bring back whole window layouts, and your own color themes' },
-      { v: '0.5.0', text: 'App Deleter removes an app together with the files it left in the Library' },
-      { v: '0.5.0', text: 'Compare two files or folders in FileMerge, share and print from the file list, and optionally take over Show in Finder for other apps' },
-      { v: '0.4.0', text: 'Every menu command can get its own keyboard shortcut' },
-      { v: '0.4.0', text: 'Search with Spotlight or by name and content, Quick Select by pattern, Quick Open to jump anywhere, pinned tabs and tabs dragged between panes' },
-      { v: '0.4.0', text: 'Icon view next to the list, and video in Quick View with a choice of sound track' },
-      { v: '0.3.2', text: 'CSV and TSV files open as a sortable, filterable table' },
-      { v: '0.3.0', text: 'Network shares in the sidebar, folder sizes in the Size column, and checksums with compare' },
-      { v: '0.2.0', text: 'Copy, move, rename, duplicate and trash with conflict choices, undo, a progress panel and a log' },
-      { v: '0.2.0', text: 'Quick View with the space bar: an audio player with chapters, a Markdown and e-book reader, and previews for everything else' },
-      { v: '0.2.0', text: 'File info beside the list, with full audio and video details' },
-      { v: '0.1.0', text: 'Two panes with tabs, a sidebar of disks and places, a path bar, sorting, hidden files, Light and Dark' }
-    ],
-    tech: 'Swift 6 · SwiftUI · AppKit NSOutlineView for very large folders · SMAppService privileged helper with XPC · QuickLook · AVFoundation · Spotlight · NetFS · Local SwiftPM packages',
-    screenshots: {
-      mac: [],
-      iphone: [],
-      duo: [],
-      watch: []
-    }
-  },
-  {
-    id: 'glucalyzer',
-    category: 'health',
-    name: 'Glucalyzer',
-    platform: 'iPhone · iPhone Duo',
-    devices: ['iphone', 'duo'],
-    icon: 'icons/glucalyzer.jpg',
-    tagline: 'CGM companion with daily scoring, meal tracking, and period analysis',
-    summary: 'Glucalyzer is a companion app for continuous glucose monitors that turns HealthKit glucose readings into a personalized daily score, once it\'s learned your baseline. It charts glucose alongside meals and workouts, tracks how each meal you log affects your glucose, and reviews history session by session as sensors come and go, so trends stay accurate even across sensor changes. Two scoring modes are available: one aligned with standard diabetes-management targets, and one aimed at general metabolic health. Meals are scored by the area under the glucose curve, and the history can be scrubbed through with an interactive chart. It is laid out for iPhone Duo\'s two displays.',
-    main: [
-      'A daily glucose score measured against your own baseline',
-      'Glucose, meals and workouts in one chart',
-      'Ranks how each meal affects your glucose',
-      'Logs a meal from a photo',
-      'History by sensor, with PDF export'
-    ],
-    duo: 'On the unfolded display the Scores tab shows its list on the left and the selected day\'s breakdown on the right; the history scrubber is tuned so a drag across the wide inner display moves a sensible amount of time.',
-    features: [
-      { v: '2.1.0', text: 'A step-by-step guide when the on-device model does not support the device language' },
-      { v: '1.0', text: 'Pulls in glucose readings, workouts, and sleep from Apple Health automatically; meals are logged by hand and factored into the score' },
-      { v: '1.0', text: 'Ignores the first 12 hours after a new sensor is applied, since readings during warm-up aren\'t reliable' },
-      { v: '1.0', text: 'Learns your personal baseline first, then scores each day, with a full breakdown of exactly what went into the score' },
-      { v: '1.0', text: 'The score weighs how much time you spent in a healthy range, how stable your glucose was, and how high and how quickly it recovered after meals' },
-      { v: '1.0', text: 'Two scoring modes: standard diabetes-management targets, or a broader "longevity" target range for general metabolic health' },
-      { v: '1.0', text: 'Calculates an estimated A1C-equivalent number (GMI) from your average glucose' },
-      { v: '1.0', text: 'Detects each glucose spike and measures how high it went, how long it stayed elevated, and how long it took to come back down' },
-      { v: '1.0', text: 'Tracks how much your glucose swings between consecutive readings, as a measure of overall stability' },
-      { v: '1.0', text: 'A daily view charts glucose alongside meals and workouts, with a smoothed trend line and a daily score gauge; refreshes automatically or on pull-to-refresh' },
-      { v: '1.1.0', text: 'History groups your data by sensor session, with a scrollable timeline you can scrub through to see stats for any stretch of days, including the sensor currently in use' },
-      { v: '1.1.0', text: 'Automatically fills in any gaps in your history so long-range charts stay complete even across sensor changes' },
-      { v: '1.1.0', text: 'Ranks how different meals affect your glucose, grouping repeat meals together, with search and suggestions as you type' },
-      { v: '1.0', text: 'PDF export, the ability to exclude specific days from scoring, and all data kept locally on the device' },
-      { v: '1.1.0', text: 'Meals are scored by the area under the glucose curve, grouped on-device, with mealtime-aware suggestions as you type and search in the Data tab' },
-      { v: '1.1.0', text: 'Interactive chart scrubber in History, and a full history rebuild with gap-fill and a current-sensor timeline' },
-      { v: '1.1.0', text: 'Fasting glucose bands follow ADA thresholds, and a Formulas & Targets help screen shows exactly how each number is calculated' },
-      { v: '2.0.0', text: 'iPhone Duo: Scores becomes list and detail side by side on the inner display' },
-      { v: '2.0.0', text: 'Log a meal by photo with Siri: say "Log meal from photo in Glucalyzer" or "Log meal from camera in Glucalyzer" — Siri asks for a photo, then asks "What meal is this?", and Apple Intelligence estimates the macronutrients for that specific dish and logs it with the current time. Works with the app fully closed.' },
-      { v: '2.0.0', text: 'Optional restaurant menu support for meal photos: paste or photograph the menu entry for exact ingredients, with the plate photo giving the portion size' }
-    ],
-    tech: 'HealthKit · SwiftData · Swift Charts · EWMA · ScoreEngine · @Observable · Swift Testing · App Intents · Foundation Models',
-    screenshots: {
-      mac: [],
-      iphone: [
-        'screenshots/glucalyzer/glucalizer-main-tab.png',
-        'screenshots/glucalyzer/glucalizer-history-tab.png',
-        'screenshots/glucalyzer/scores.png',
-        'screenshots/glucalyzer/data-tab.png',
-        'screenshots/glucalyzer/settings.png',
-        'screenshots/glucalyzer/advanced-settings.png'
-      ],
-      duo: ['screenshots/glucalyzer/01-day-chart-outer-display.png', 'screenshots/glucalyzer/02-day-chart-inner-display.png'],
-      watch: []
-    }
-  },
-  {
     id: 'biometric',
     category: 'health',
     name: 'BioMetric',
@@ -1885,8 +1615,201 @@ const apps = [
     }
   },
   {
+    id: 'glucalyzer',
+    category: 'health',
+    name: 'Glucalyzer',
+    platform: 'iPhone · iPhone Duo',
+    devices: ['iphone', 'duo'],
+    icon: 'icons/glucalyzer.jpg',
+    tagline: 'CGM companion with daily scoring, meal tracking, and period analysis',
+    summary: 'Glucalyzer is a companion app for continuous glucose monitors that turns HealthKit glucose readings into a personalized daily score, once it\'s learned your baseline. It charts glucose alongside meals and workouts, tracks how each meal you log affects your glucose, and reviews history session by session as sensors come and go, so trends stay accurate even across sensor changes. Two scoring modes are available: one aligned with standard diabetes-management targets, and one aimed at general metabolic health. Meals are scored by the area under the glucose curve, and the history can be scrubbed through with an interactive chart. It is laid out for iPhone Duo\'s two displays.',
+    main: [
+      'A daily glucose score measured against your own baseline',
+      'Glucose, meals and workouts in one chart',
+      'Ranks how each meal affects your glucose',
+      'Logs a meal from a photo',
+      'History by sensor, with PDF export'
+    ],
+    duo: 'On the unfolded display the Scores tab shows its list on the left and the selected day\'s breakdown on the right; the history scrubber is tuned so a drag across the wide inner display moves a sensible amount of time.',
+    features: [
+      { v: '2.1.0', text: 'A step-by-step guide when the on-device model does not support the device language' },
+      { v: '1.0', text: 'Pulls in glucose readings, workouts, and sleep from Apple Health automatically; meals are logged by hand and factored into the score' },
+      { v: '1.0', text: 'Ignores the first 12 hours after a new sensor is applied, since readings during warm-up aren\'t reliable' },
+      { v: '1.0', text: 'Learns your personal baseline first, then scores each day, with a full breakdown of exactly what went into the score' },
+      { v: '1.0', text: 'The score weighs how much time you spent in a healthy range, how stable your glucose was, and how high and how quickly it recovered after meals' },
+      { v: '1.0', text: 'Two scoring modes: standard diabetes-management targets, or a broader "longevity" target range for general metabolic health' },
+      { v: '1.0', text: 'Calculates an estimated A1C-equivalent number (GMI) from your average glucose' },
+      { v: '1.0', text: 'Detects each glucose spike and measures how high it went, how long it stayed elevated, and how long it took to come back down' },
+      { v: '1.0', text: 'Tracks how much your glucose swings between consecutive readings, as a measure of overall stability' },
+      { v: '1.0', text: 'A daily view charts glucose alongside meals and workouts, with a smoothed trend line and a daily score gauge; refreshes automatically or on pull-to-refresh' },
+      { v: '1.1.0', text: 'History groups your data by sensor session, with a scrollable timeline you can scrub through to see stats for any stretch of days, including the sensor currently in use' },
+      { v: '1.1.0', text: 'Automatically fills in any gaps in your history so long-range charts stay complete even across sensor changes' },
+      { v: '1.1.0', text: 'Ranks how different meals affect your glucose, grouping repeat meals together, with search and suggestions as you type' },
+      { v: '1.0', text: 'PDF export, the ability to exclude specific days from scoring, and all data kept locally on the device' },
+      { v: '1.1.0', text: 'Meals are scored by the area under the glucose curve, grouped on-device, with mealtime-aware suggestions as you type and search in the Data tab' },
+      { v: '1.1.0', text: 'Interactive chart scrubber in History, and a full history rebuild with gap-fill and a current-sensor timeline' },
+      { v: '1.1.0', text: 'Fasting glucose bands follow ADA thresholds, and a Formulas & Targets help screen shows exactly how each number is calculated' },
+      { v: '2.0.0', text: 'iPhone Duo: Scores becomes list and detail side by side on the inner display' },
+      { v: '2.0.0', text: 'Log a meal by photo with Siri: say "Log meal from photo in Glucalyzer" or "Log meal from camera in Glucalyzer" — Siri asks for a photo, then asks "What meal is this?", and Apple Intelligence estimates the macronutrients for that specific dish and logs it with the current time. Works with the app fully closed.' },
+      { v: '2.0.0', text: 'Optional restaurant menu support for meal photos: paste or photograph the menu entry for exact ingredients, with the plate photo giving the portion size' }
+    ],
+    tech: 'HealthKit · SwiftData · Swift Charts · EWMA · ScoreEngine · @Observable · Swift Testing · App Intents · Foundation Models',
+    screenshots: {
+      mac: [],
+      iphone: [
+        'screenshots/glucalyzer/glucalizer-main-tab.png',
+        'screenshots/glucalyzer/glucalizer-history-tab.png',
+        'screenshots/glucalyzer/scores.png',
+        'screenshots/glucalyzer/data-tab.png',
+        'screenshots/glucalyzer/settings.png',
+        'screenshots/glucalyzer/advanced-settings.png'
+      ],
+      duo: ['screenshots/glucalyzer/01-day-chart-outer-display.png', 'screenshots/glucalyzer/02-day-chart-inner-display.png'],
+      watch: []
+    }
+  },
+  {
+    id: 'eightsleep',
+    category: 'health',
+    name: 'SleepAlyzer',
+    platform: 'macOS',
+    devices: ['mac'],
+    icon: null,
+    iconEmoji: '😴',
+    iconGradient: 'linear-gradient(135deg, #1a1a2e, #16213e)',
+    tagline: 'Eight Sleep data explorer with trend charts and a nightly recovery score',
+    summary: 'SleepAlyzer imports data from an Eight Sleep smart mattress and turns it into an easy-to-read picture of sleep quality. It charts resting heart rate and heart rate variability over time, and scores each night out of 100 based on how well heart rate dipped and recovered during sleep, compared against an ideal recovery pattern. Scores and trends can be reviewed night by night or across weeks, months, and years, and everything can be exported to a spreadsheet. (SleepAlyzer was previously called JSONtoCSV, back when exporting to a spreadsheet was its only job.)',
+    main: [
+      'Imports Eight Sleep data by drag and drop',
+      'Scores each night from 0 to 100 by how the heart rate recovers',
+      'Heart rate and variability trends from one night to years',
+      'Shows how every score was worked out',
+      'Exports everything to a spreadsheet'
+    ],
+    features: [
+      { v: '', text: 'Imports Eight Sleep\'s exported data files, handling older and newer export formats automatically' },
+      { v: '', text: 'Saves every imported night locally and avoids importing the same night twice' },
+      { v: '', text: 'Summarizes each night\'s minimum, average, and maximum heart rate, plus heart rate variability and total sleep time' },
+      { v: '', text: 'Smoothed trend charts of heart rate over time, viewable across a single night, a week, a month, six months, a year, or your entire history' },
+      { v: '', text: 'A 0–100 recovery score for each night, based on how deep your heart rate dipped during sleep, when it dipped, and how closely it followed a healthy recovery pattern' },
+      { v: '', text: 'The score compares your night against an idealized recovery curve: heart rate settling to its lowest point around the middle of the night, then gradually recovering by wake time' },
+      { v: '', text: 'Nights are graded Good, Fair, or Poor, shown as color-coded dots on the trend chart' },
+      { v: '', text: 'A detailed view of any single night: the full heart-rate trace, a smoothed version of it, and the ideal curve for comparison, with hover details' },
+      { v: '', text: 'Shows exactly how each night\'s score was calculated — where the dip happened, how deep it was, and how closely it matched the ideal pattern' },
+      { v: '', text: 'Uses your Apple Health resting heart rate as the daytime baseline for scoring, when available' },
+      { v: '', text: 'Exports the full dataset to a spreadsheet, with all times converted to your local time zone' },
+      { v: '', text: 'Import and export both available from the File menu, plus drag-and-drop; separate windows for import, trend charts, and night-by-night detail' }
+    ],
+    tech: 'Swift Charts · HealthKit · EWMA · Piecewise-quadratic curve fitting · JSON · @FocusedObject · XcodeGen',
+    screenshots: {
+      mac: [],
+      iphone: [],
+      duo: [],
+      watch: []
+    }
+  },
+  {
+    id: 'nagnag',
+    category: 'productivity',
+    name: 'NagNag',
+    platform: 'Apple Watch · iPhone',
+    devices: ['watch', 'iphone'],
+    icon: 'icons/nagnag.png',
+    tagline: 'Recurring reminders that live on your wrist and keep nagging until you answer, plus a steps complication for the watch face.',
+    summary: 'A watch-first reminder app for the things that slip.</p><p>NagNag puts a steps count on your watch face and nags you about the small recurring things: charge the watch, go for a run, get your steps in, hit the gym, drink some water, and anything else you add. Each nag can repeat a few minutes apart until you answer it, and the ones that matter can ring like an alarm.</p><p><strong>BUILT-IN NAGS</strong><br>Battery reminds you to charge before the watch runs low, with morning and evening checks. Run only nags when your last run was too long ago, and skips itself when Apple Weather says it is raining. Steps tells you where you stand for the day. Gym and Hydrate keep the habits going.</p><p><strong>YOUR OWN NAGS</strong><br>Daily, on chosen weekdays, monthly by date or by weekday (the first Monday, the last Friday), several times a day, or once as a one-time alarm. Tap Done when you got to it early and the next alert is skipped.</p><p><strong>QUIET HOURS</strong><br>Nothing alerts at night; anything due then comes in the morning instead. A nag that went off while the watch was on its charger comes again once it is off.</p><p><strong>ONE LIST, TWO DEVICES</strong><br>Edit the list on the watch or the iPhone and the other follows. The watch does all the nagging, so nothing ever alerts twice, and the iPhone keeps the list in iCloud so it survives a reinstall.',
+    main: [
+      'Repeats a reminder until you answer it',
+      'Battery, Run, Steps, Gym and Hydrate nags built in',
+      'Your own nags: daily, weekly, monthly or once',
+      'Important ones ring like an alarm',
+      'Steps on the watch face, and quiet hours at night'
+    ],
+    features: [
+      { v: '1.5.0', text: 'While the watch is on its charger, its nags come on the iPhone, and the ones with Alarm on ring there as a real alarm' },
+      { v: '1.5.0', text: 'Running snoozes sit on top of the watch list, counting down to when they come back' },
+      { v: '1.5.0', text: 'A nag added or changed on the iPhone reaches the watch right away' },
+      { v: '1.4.0', text: 'The nag list is kept in iCloud from the iPhone, so a reinstall or a new iPhone gets it back and passes it on to the watch' },
+      { v: '1.4.0', text: 'A snoozed nag comes back like the nag itself, repeating until answered' },
+      { v: '1.4.0', text: 'The Battery nag turns red once the level is at or below the point where it starts nagging' },
+      { v: '1.3.0', text: 'Done: tap it when you got to a nag first, and the next alert is skipped' },
+      { v: '1.3.0', text: 'A nag that went off while the watch was on its charger comes again once it is off' },
+      { v: '1.2.0', text: 'One-time alarms: a date and a time, ringing as an alarm and gone once answered' },
+      { v: '1.2.0', text: 'The list puts the next nag on top, and each row says when it comes next' },
+      { v: '1.1.0', text: 'Quiet hours at night; anything due then comes in the morning' },
+      { v: '1.1.0', text: 'Run nags skip themselves when Apple Weather says it is raining' },
+      { v: '1.1.0', text: 'Nags with Alarm on ring like an alarm until answered, and battery check alarms morning and evening show the level' },
+      { v: '1.0.0', text: 'A steps complication for every watch-face slot, combining the watch\'s and the iPhone\'s steps' },
+      { v: '1.0.0', text: 'Built-in Battery, Run, Steps, Gym and Hydrate nags, plus your own: daily, weekly, monthly or once, at several times a day' },
+      { v: '1.0.0', text: 'Repeat until answered: follow-ups a few minutes apart, and one list you can edit on the watch or the iPhone' }
+    ],
+    tech: 'watchOS · WidgetKit complications · UserNotifications · WKExtendedRuntimeSession (smart alarms) · AlarmKit · HealthKit · WeatherKit · Core Location · WatchConnectivity · iCloud key-value store · SwiftUI · Swift 6',
+    screenshots: {
+      mac: [],
+      iphone: [
+        'screenshots/nagnag/01-nag-list-next-nag-on-top.png',
+        'screenshots/nagnag/02-battery-nag-levels-and-check-alarms.png',
+        'screenshots/nagnag/03-new-nag-times-alarm-and-repeat.png'
+      ],
+      watch: [
+        'screenshots/nagnag/01-steps-complication-on-the-gmt-face.png',
+        'screenshots/nagnag/02-nag-list-next-nag-on-top.png',
+        'screenshots/nagnag/03-alarm-rings-until-you-stop-it.png'
+      ]
+    }
+  },
+  {
+    id: 'pane2pane',
+    category: 'productivity',
+    name: 'Pane2Pane',
+    platform: 'macOS',
+    devices: ['mac'],
+    icon: 'icons/pane2pane.png',
+    tagline: 'Dual-pane file manager for copying, moving and comparing files side by side',
+    summary: 'Pane2Pane shows two folders side by side, with tabs in each pane, so files go from one place to the other in a keystroke. Every copy and move runs in the background with progress, undo and a log, and a half-finished copy never leaves a broken file behind. It previews audio, video, text, tables, Markdown and e-books with the space bar, syncs folders, renames in bulk, handles archives and shows where disk space has gone. It runs on Intel and Apple silicon Macs with macOS Sequoia or later.',
+    main: [
+      'Two folders side by side, with tabs',
+      'Copies and moves with progress, undo and a log',
+      'Quick View for audio, video, tables, Markdown and e-books',
+      'Folder sync and bulk renaming, both with a preview',
+      'Disk Analyzer, archives and App Deleter'
+    ],
+    features: [
+      { v: '1.1.0', text: 'Copies files and folders into IDrive e2 buckets through E2Drive' },
+      { v: '1.0.3', text: 'Folders on a shared drive update by themselves when another computer changes them' },
+      { v: '1.0.3', text: 'A refused move or delete explains how to get the permission, step by step' },
+      { v: '1.0.2', text: 'Runs on Intel Macs and macOS Sequoia as well as macOS 26' },
+      { v: '1.0.2', text: 'Where macOS needs a permission, Show Me How walks through the settings step by step' },
+      { v: '1.0.1', text: 'Settings in a sidebar with search and cards, and a tooltip on every button' },
+      { v: '1.0.0', text: 'Sidebar editor: put the sections in any order and hide the ones you never use' },
+      { v: '0.6.0', text: 'Disk Analyzer: scan a disk or folder, see it as a sunburst and in columns, find the biggest files and clear them out, and free up purgeable space' },
+      { v: '0.6.0', text: 'Every sidebar section folds away, and a help guide with search covers the whole app' },
+      { v: '0.5.0', text: 'Sync two folders one way or both ways, with a preview of every change before it happens' },
+      { v: '0.5.0', text: 'Multi-Rename with rules you can save, and saved syncs and renames one click away in the sidebar' },
+      { v: '0.5.0', text: 'Compress to zip, 7z or tar, with a password for zip; extract, or open an archive like a read-only folder' },
+      { v: '0.5.0', text: 'Favorites in groups with icons and colors, workspaces that bring back whole window layouts, and your own color themes' },
+      { v: '0.5.0', text: 'App Deleter removes an app together with the files it left in the Library' },
+      { v: '0.5.0', text: 'Compare two files or folders in FileMerge, share and print from the file list, and optionally take over Show in Finder for other apps' },
+      { v: '0.4.0', text: 'Every menu command can get its own keyboard shortcut' },
+      { v: '0.4.0', text: 'Search with Spotlight or by name and content, Quick Select by pattern, Quick Open to jump anywhere, pinned tabs and tabs dragged between panes' },
+      { v: '0.4.0', text: 'Icon view next to the list, and video in Quick View with a choice of sound track' },
+      { v: '0.3.2', text: 'CSV and TSV files open as a sortable, filterable table' },
+      { v: '0.3.0', text: 'Network shares in the sidebar, folder sizes in the Size column, and checksums with compare' },
+      { v: '0.2.0', text: 'Copy, move, rename, duplicate and trash with conflict choices, undo, a progress panel and a log' },
+      { v: '0.2.0', text: 'Quick View with the space bar: an audio player with chapters, a Markdown and e-book reader, and previews for everything else' },
+      { v: '0.2.0', text: 'File info beside the list, with full audio and video details' },
+      { v: '0.1.0', text: 'Two panes with tabs, a sidebar of disks and places, a path bar, sorting, hidden files, Light and Dark' }
+    ],
+    tech: 'Swift 6 · SwiftUI · AppKit NSOutlineView for very large folders · SMAppService privileged helper with XPC · QuickLook · AVFoundation · Spotlight · NetFS · Local SwiftPM packages',
+    screenshots: {
+      mac: [],
+      iphone: [],
+      duo: [],
+      watch: []
+    }
+  },
+  {
     id: 'note4note',
-    category: 'notes',
+    category: 'productivity',
     name: 'Note4Note',
     platform: 'Mac · iPhone · iPhone Duo',
     devices: ['mac', 'iphone', 'duo'],
@@ -1942,52 +1865,94 @@ const apps = [
     }
   },
   {
-    id: 'nagnag',
-    category: 'health',
-    name: 'NagNag',
-    platform: 'Apple Watch · iPhone',
-    devices: ['watch', 'iphone'],
-    icon: 'icons/nagnag.png',
-    tagline: 'Recurring reminders that live on your wrist and keep nagging until you answer, plus a steps complication for the watch face.',
-    summary: 'A watch-first reminder app for the things that slip.</p><p>NagNag puts a steps count on your watch face and nags you about the small recurring things: charge the watch, go for a run, get your steps in, hit the gym, drink some water, and anything else you add. Each nag can repeat a few minutes apart until you answer it, and the ones that matter can ring like an alarm.</p><p><strong>BUILT-IN NAGS</strong><br>Battery reminds you to charge before the watch runs low, with morning and evening checks. Run only nags when your last run was too long ago, and skips itself when Apple Weather says it is raining. Steps tells you where you stand for the day. Gym and Hydrate keep the habits going.</p><p><strong>YOUR OWN NAGS</strong><br>Daily, on chosen weekdays, monthly by date or by weekday (the first Monday, the last Friday), several times a day, or once as a one-time alarm. Tap Done when you got to it early and the next alert is skipped.</p><p><strong>QUIET HOURS</strong><br>Nothing alerts at night; anything due then comes in the morning instead. A nag that went off while the watch was on its charger comes again once it is off.</p><p><strong>ONE LIST, TWO DEVICES</strong><br>Edit the list on the watch or the iPhone and the other follows. The watch does all the nagging, so nothing ever alerts twice, and the iPhone keeps the list in iCloud so it survives a reinstall.',
+    id: 'siftit',
+    category: 'finance',
+    name: 'SiftIt',
+    platform: 'Mac · iPhone · iPhone Duo',
+    devices: ['mac', 'iphone', 'duo'],
+    icon: 'icons/siftit.jpeg',
+    tagline: 'Detect and track recurring expenses from bank CSV imports',
+    summary: 'SiftIt scans your bank statement exports and automatically finds your recurring subscriptions and bills, no need to enter anything by hand. It looks for charges that repeat on a regular schedule — weekly, monthly, yearly, and so on — at a consistent amount, and sorts them into subscriptions versus one-off purchases. You can add notes, links, and renewal dates to anything it finds, and track your credit cards\' expiration dates alongside them. Everything stays on your device — nothing is sent anywhere.',
     main: [
-      'Repeats a reminder until you answer it',
-      'Battery, Run, Steps, Gym and Hydrate nags built in',
-      'Your own nags: daily, weekly, monthly or once',
-      'Important ones ring like an alarm',
-      'Steps on the watch face, and quiet hours at night'
+      'Finds subscriptions and recurring bills in bank statements',
+      'Reads CSV exports from over 20 banks and cards',
+      'Recognizes schedules from every two weeks to once a year',
+      'Notes, links and renewal dates for every charge',
+      'Tracks credit cards and when they expire'
     ],
+    duo: 'The transaction table is eleven columns wide, wider than any iPhone, so it now scrolls sideways with every column intact instead of clipping the first and last columns off both edges of the inner display.',
     features: [
-      { v: '1.5.0', text: 'While the watch is on its charger, its nags come on the iPhone, and the ones with Alarm on ring there as a real alarm' },
-      { v: '1.5.0', text: 'Running snoozes sit on top of the watch list, counting down to when they come back' },
-      { v: '1.5.0', text: 'A nag added or changed on the iPhone reaches the watch right away' },
-      { v: '1.4.0', text: 'The nag list is kept in iCloud from the iPhone, so a reinstall or a new iPhone gets it back and passes it on to the watch' },
-      { v: '1.4.0', text: 'A snoozed nag comes back like the nag itself, repeating until answered' },
-      { v: '1.4.0', text: 'The Battery nag turns red once the level is at or below the point where it starts nagging' },
-      { v: '1.3.0', text: 'Done: tap it when you got to a nag first, and the next alert is skipped' },
-      { v: '1.3.0', text: 'A nag that went off while the watch was on its charger comes again once it is off' },
-      { v: '1.2.0', text: 'One-time alarms: a date and a time, ringing as an alarm and gone once answered' },
-      { v: '1.2.0', text: 'The list puts the next nag on top, and each row says when it comes next' },
-      { v: '1.1.0', text: 'Quiet hours at night; anything due then comes in the morning' },
-      { v: '1.1.0', text: 'Run nags skip themselves when Apple Weather says it is raining' },
-      { v: '1.1.0', text: 'Nags with Alarm on ring like an alarm until answered, and battery check alarms morning and evening show the level' },
-      { v: '1.0.0', text: 'A steps complication for every watch-face slot, combining the watch\'s and the iPhone\'s steps' },
-      { v: '1.0.0', text: 'Built-in Battery, Run, Steps, Gym and Hydrate nags, plus your own: daily, weekly, monthly or once, at several times a day' },
-      { v: '1.0.0', text: 'Repeat until answered: follow-ups a few minutes apart, and one list you can edit on the watch or the iPhone' }
+      { v: '1.0', text: 'Reads CSV exports from over 20 different banks and credit cards automatically, without needing a specific format' },
+      { v: '1.0', text: 'Recognizes five billing schedules: biweekly, monthly, quarterly, twice a year, and yearly' },
+      { v: '1.0', text: 'Finds the longest run of matching charges on a consistent schedule, even with some gaps or irregular dates' },
+      { v: '1.0', text: 'Tolerant of small date shifts, like a bill landing a few days early or late, or a different day count at month-end' },
+      { v: '1.0', text: 'Charges at a nearly fixed price are flagged as subscriptions; those that vary more, like utility bills, are flagged as variable recurring charges' },
+      { v: '1.0', text: 'Filters out one-off Amazon purchases while still catching Amazon Prime and other Amazon subscriptions' },
+      { v: '1.0', text: 'Six views: All, Subscriptions, Other, Ignored, Cancelled, and the raw imported transactions' },
+      { v: '1.0', text: 'A sortable table of every recurring charge — description, type, amount, yearly total, renewal date, account, and notes' },
+      { v: '1.0', text: 'Expand any row to see every individual transaction that made up the detected pattern' },
+      { v: '1.0', text: 'Add a link, a note, or mark something as ignored or cancelled for any recurring charge' },
+      { v: '1.0', text: 'Tracks your credit cards\' names, last four digits, and expiration dates, and flags any charge tied to a card that\'s about to expire' },
+      { v: '1.1.0', text: 'Credit-card details are shared with Vaulta through an App Group, so each card is entered once' },
+      { v: '1.1.0', text: 'Export your data to CSV into any folder you choose; a JSON backup can be exported and restored from Settings' },
+      { v: '1.1.0', text: 'Runs on iPhone as well as Mac, and the wide transaction table scrolls sideways on iPhone Duo' },
+      { v: '1.2.0', text: 'When a bank replaces a card, the old number stays linked to the account, so charges and subscriptions on either number count as one account' },
+      { v: '1.0', text: 'A built-in help guide walks through the app (Help → SiftIt Help)' }
     ],
-    tech: 'watchOS · WidgetKit complications · UserNotifications · WKExtendedRuntimeSession (smart alarms) · AlarmKit · HealthKit · WeatherKit · Core Location · WatchConnectivity · iCloud key-value store · SwiftUI · Swift 6',
+    tech: 'SwiftUI · Multiplatform · Dynamic Programming · JSON persistence · App Group · XcodeGen',
+    screenshots: {
+      mac: ['screenshots/siftit/siftit.png'],
+      iphone: [
+        'screenshots/siftit/01-recurring-charges.png',
+        'screenshots/siftit/02-charges-with-source-transactions.png'
+      ],
+      duo: ['screenshots/siftit/01-recurring-charges-inner-display.png'],
+      watch: []
+    }
+  },
+  {
+    id: 'vaulta',
+    category: 'finance',
+    name: 'Vaulta',
+    platform: 'iPhone · iPhone Duo · Mac',
+    devices: ['mac', 'iphone', 'duo'],
+    icon: 'icons/vaulta.png',
+    tagline: 'Warranty and inventory tracker with AI-powered receipt extraction',
+    summary: 'Vaulta keeps track of warranties and receipts for everything you own. Scan or photograph a receipt and it reads the details automatically (item, price, tax and total) using a mix of built-in text recognition and AI, checked against each other so mistakes get caught. It works out when each item\'s manufacturer and extended warranty expires, and keeps a separate inventory of belongings with their own photos and notes, synced across your devices. Siri and Shortcuts can add a purchase from a receipt, add and look up inventory items, and check or update a warranty.',
+    main: [
+      'Reads receipts from the camera, photos or files',
+      'Works out when each warranty ends, extended ones included',
+      'Inventory of belongings with photos and notes',
+      'Add and look up items with Siri and Shortcuts',
+      'Syncs through iCloud, with full export and import'
+    ],
+    duo: 'Inventory shows a list and its detail side by side when there is room for two columns (the unfolded inner display), and a push-style list on the closed outer display; tapping an inventory row now opens it everywhere.',
+    features: [
+      { v: '1.0', text: 'Add a receipt by scanning it with the camera, picking a photo, choosing a file, or sharing it in from another app' },
+      { v: '1.0', text: 'Reads receipt text automatically, cross-checking a fast built-in scan against an AI reading (on-device first, with a cloud AI as backup) so mistakes get caught rather than trusted blindly' },
+      { v: '1.0', text: 'When the two readings disagree, the more literal text-based reading always wins for tax and total amounts, to avoid AI guesswork on money figures' },
+      { v: '1.0', text: 'A sanity check rejects AI-guessed totals or tax amounts that look implausible for the item price, falling back to the plain text reading instead' },
+      { v: '1.0', text: 'Stores item name, merchant, date, price, card used, tax, total, notes, and the receipt itself for every purchase' },
+      { v: '1.0', text: 'Manufacturer warranty length is configurable per item, with the expiry date calculated automatically from the purchase date' },
+      { v: '1.0', text: 'Tracks four kinds of extended warranty: credit-card coverage, a store plan, a purchased plan, or a service contract — with contact details for service contracts' },
+      { v: '1.0', text: 'Shows whichever warranty, manufacturer or extended, actually covers the item longer' },
+      { v: '1.0', text: 'A separate inventory list tracks other belongings with their own photo, price, and notes, warranty or not' },
+      { v: '1.0', text: 'Syncs privately and automatically across your devices via iCloud; data can be exported without losing precision on dollar amounts' },
+      { v: '1.0', text: 'A table view with a detail panel on Mac; a standard list-based layout on iPhone' },
+      { v: '1.1.0', text: 'Siri and Shortcuts through App Intents: add a purchase from a receipt, add and look up inventory items, check warranty status and update warranties' },
+      { v: '1.1.0', text: 'Inventory has its own add and detail screens, and purchases can be edited after the fact' },
+      { v: '1.1.0', text: 'Reads service contracts as well as receipts, with a debug view showing exactly what was extracted' },
+      { v: '1.1.0', text: 'Receipt PDFs and images are compressed on import with a before-and-after preview, skipping files that would not shrink' },
+      { v: '1.1.0', text: 'Export and import the whole database from Settings; the warranty list has an inspector panel on Mac, and the share extension accepts plain text as well as files' },
+      { v: '1.1.0', text: 'iPhone Duo: inventory splits into list and detail on the unfolded display' },
+      { v: '1.2.0', text: 'The card list from SiftIt reaches the iPhone through iCloud, and a purchase made with a since-replaced card also shows the account\'s current card' }
+    ],
+    tech: 'SwiftData · CloudKit · Vision · FoundationModels · URLSession · Keychain · Mac Catalyst · Share Extension · XcodeGen',
     screenshots: {
       mac: [],
-      iphone: [
-        'screenshots/nagnag/01-nag-list-next-nag-on-top.png',
-        'screenshots/nagnag/02-battery-nag-levels-and-check-alarms.png',
-        'screenshots/nagnag/03-new-nag-times-alarm-and-repeat.png'
-      ],
-      watch: [
-        'screenshots/nagnag/01-steps-complication-on-the-gmt-face.png',
-        'screenshots/nagnag/02-nag-list-next-nag-on-top.png',
-        'screenshots/nagnag/03-alarm-rings-until-you-stop-it.png'
-      ]
+      iphone: [],
+      duo: ['screenshots/vaulta/01-warranties-outer-display.png', 'screenshots/vaulta/02-warranty-beside-its-detail-inner-display.png'],
+      watch: []
     }
   }
 ];
@@ -2053,8 +2018,7 @@ function renderCards() {
     home: 'grid-home',
     networking: 'grid-networking',
     health: 'grid-health',
-    notes: 'grid-notes',
-    files: 'grid-files'
+    productivity: 'grid-productivity'
   };
 
   apps.forEach((app, index) => {
