@@ -1518,6 +1518,54 @@ const apps = [
     }
   },
   {
+    id: 'argus',
+    category: 'networking',
+    name: 'Argus',
+    platform: 'macOS',
+    devices: ['mac'],
+    icon: 'icons/argus.png',
+    tagline: 'Which app on your Mac talks to which server, logged quietly around the clock',
+    summary: 'Argus, named after the hundred-eyed watchman of Greek myth, keeps a log of every app on the Mac that reaches out to the internet and where it goes. Each line is one app and one destination, with when it was first and last seen and how often, not a flood of individual packets. It never asks for permission, so it can run on a Mac nobody is sitting at and still answer the question later: which app was it that talked to that address last night? When the answer is unwelcome, it can block that destination on the Mac itself. It pairs with Firewacha, which shows that a device on the network reached a suspicious destination; Argus names the app on that Mac that did it.',
+    main: [
+      'Logs which app connected where, and when',
+      'Blocks a destination, a single app or everything',
+      'Emergency switches in the menu bar, with a whitelist',
+      'Never asks, so it works on a Mac nobody is sitting at',
+      'Pairs with Firewacha to name the app behind a connection'
+    ],
+    features: [
+      { v: '1.0.0', text: 'Records every outgoing connection the moment it opens, even ones that last a split second, and names the app behind it, including helpers and command-line tools working on an app\'s behalf' },
+      { v: '1.0.0', text: 'One line per app and destination, with first seen, last seen and a count, kept for 30 days' },
+      { v: '1.0.0', text: 'Allows all traffic and never asks or blocks, so it keeps recording unattended, after restarts and with its window closed' },
+      { v: '1.0.0', text: 'Shows the domain an app asked for, and under a bare address the company that runs its network' },
+      { v: '1.0.0', text: 'Filter by app, time window and text, and keep a watch list of addresses or domains that are marked whenever they turn up' },
+      { v: '1.0.0', text: 'Runs on macOS Sequoia and later, with the newer system look where it is available' },
+      { v: '1.1.0', text: 'An Internet and LAN switch shows only servers out on the internet or only devices on the home network' },
+      { v: '1.1.0', text: 'Name lookups are shown as such, listed under the name the app asked for, so an app\'s destination is named even when it then connects to a bare address' },
+      { v: '1.1.0', text: 'Opening a newer version brings the installed filter up to date without asking again' },
+      { v: '2.0.0', text: 'Block a destination on the Mac itself, for one app or for every app, by name (subdomains included) or by address, straight from the log' },
+      { v: '2.0.0', text: 'Blocked rows show how often a connection was dropped and are gathered in their own list; rules are listed in Settings with a one-click Unblock' },
+      { v: '2.0.0', text: 'Still never asks: it drops only what a rule covers and lets everything else through, unattended' },
+      { v: '2.1.0', text: 'Two emergency switches in the menu bar cut the Mac off from the internet, open connections included: one isolates it completely, home network included, the other spares the home network and a whitelist; both stay on after a restart' },
+      { v: '2.1.0', text: 'The whitelist holds apps, domains and addresses, and all of Apple\'s own apps and services as a single entry, recognised by their signature' },
+      { v: '2.1.0', text: 'Cut a single app off from the internet altogether, helpers included, while it still reaches the home network' },
+      { v: '2.1.0', text: 'Hide Apple leaves everything that goes to Apple out of the log, with a built-in list of the domains and addresses that covers' },
+      { v: '2.1.0', text: 'A built-in guide explains the whole app, with pictures and search, and every button has a tooltip' },
+      { v: '2.1.0', text: 'Allowing the filter in System Settings comes with a step-by-step guide that stays beside the page and says why each step is needed' },
+      { v: '2.1.0', text: 'Settings in pages with cards, and themes for every window: Default, Light, Dark, Sand, Graphite, Ocean or your own colors' },
+      { v: '2.2.0', text: 'Fold the log to one line per app, with its latest destination and how many more there are; double-click a line to see them all' },
+      { v: '2.2.0', text: 'Hide Apple also leaves out Apple\'s own apps and background services, whatever they connect to, while browsers and mail stay in view' },
+      { v: '2.2.0', text: 'The sidebar lists each app once, together with its helpers' }
+    ],
+    tech: 'Network Extension content filter (system extension) · NEFilterDataProvider · Code Signing Services audit-token lookup · ip-api.com · SwiftUI Table · Liquid Glass with Sequoia fallback · Swift 6',
+    screenshots: {
+      mac: [],
+      iphone: [],
+      duo: [],
+      watch: []
+    }
+  },
+  {
     id: 'e2drive',
     category: 'networking',
     name: 'E2Drive',
@@ -1559,54 +1607,6 @@ const apps = [
       { v: '1.8.1', text: 'WaveSmith Reports shows each upload from the Python version of WaveSmith, with any problems, and carries out deletes its key may not do, after asking; the checksum summary says whether a whole file or only its sound differs' }
     ],
     tech: 'File Provider (replicated extension) · S3 API with SigV4 signing · URLSession downloads · MenuBarExtra · SMAppService · Keychain · App Groups · Swift 6',
-    screenshots: {
-      mac: [],
-      iphone: [],
-      duo: [],
-      watch: []
-    }
-  },
-  {
-    id: 'argus',
-    category: 'networking',
-    name: 'Argus',
-    platform: 'macOS',
-    devices: ['mac'],
-    icon: 'icons/argus.png',
-    tagline: 'Which app on your Mac talks to which server, logged quietly around the clock',
-    summary: 'Argus, named after the hundred-eyed watchman of Greek myth, keeps a log of every app on the Mac that reaches out to the internet and where it goes. Each line is one app and one destination, with when it was first and last seen and how often, not a flood of individual packets. It never asks for permission, so it can run on a Mac nobody is sitting at and still answer the question later: which app was it that talked to that address last night? When the answer is unwelcome, it can block that destination on the Mac itself. It pairs with Firewacha, which shows that a device on the network reached a suspicious destination; Argus names the app on that Mac that did it.',
-    main: [
-      'Logs which app connected where, and when',
-      'Blocks a destination, a single app or everything',
-      'Emergency switches in the menu bar, with a whitelist',
-      'Never asks, so it works on a Mac nobody is sitting at',
-      'Pairs with Firewacha to name the app behind a connection'
-    ],
-    features: [
-      { v: '1.0.0', text: 'Records every outgoing connection the moment it opens, even ones that last a split second, and names the app behind it, including helpers and command-line tools working on an app\'s behalf' },
-      { v: '1.0.0', text: 'One line per app and destination, with first seen, last seen and a count, kept for 30 days' },
-      { v: '1.0.0', text: 'Allows all traffic and never asks or blocks, so it keeps recording unattended, after restarts and with its window closed' },
-      { v: '1.0.0', text: 'Shows the domain an app asked for, and under a bare address the company that runs its network' },
-      { v: '1.0.0', text: 'Filter by app, time window and text, and keep a watch list of addresses or domains that are marked whenever they turn up' },
-      { v: '1.0.0', text: 'Runs on macOS Sequoia and later, with the newer system look where it is available' },
-      { v: '1.1.0', text: 'An Internet and LAN switch shows only servers out on the internet or only devices on the home network' },
-      { v: '1.1.0', text: 'Name lookups are shown as such, listed under the name the app asked for, so an app\'s destination is named even when it then connects to a bare address' },
-      { v: '1.1.0', text: 'Opening a newer version brings the installed filter up to date without asking again' },
-      { v: '2.0.0', text: 'Block a destination on the Mac itself, for one app or for every app, by name (subdomains included) or by address, straight from the log' },
-      { v: '2.0.0', text: 'Blocked rows show how often a connection was dropped and are gathered in their own list; rules are listed in Settings with a one-click Unblock' },
-      { v: '2.0.0', text: 'Still never asks: it drops only what a rule covers and lets everything else through, unattended' },
-      { v: '2.1.0', text: 'Two emergency switches in the menu bar cut the Mac off from the internet, open connections included: one isolates it completely, home network included, the other spares the home network and a whitelist; both stay on after a restart' },
-      { v: '2.1.0', text: 'The whitelist holds apps, domains and addresses, and all of Apple\'s own apps and services as a single entry, recognised by their signature' },
-      { v: '2.1.0', text: 'Cut a single app off from the internet altogether, helpers included, while it still reaches the home network' },
-      { v: '2.1.0', text: 'Hide Apple leaves everything that goes to Apple out of the log, with a built-in list of the domains and addresses that covers' },
-      { v: '2.1.0', text: 'A built-in guide explains the whole app, with pictures and search, and every button has a tooltip' },
-      { v: '2.1.0', text: 'Allowing the filter in System Settings comes with a step-by-step guide that stays beside the page and says why each step is needed' },
-      { v: '2.1.0', text: 'Settings in pages with cards, and themes for every window: Default, Light, Dark, Sand, Graphite, Ocean or your own colors' },
-      { v: '2.2.0', text: 'Fold the log to one line per app, with its latest destination and how many more there are; double-click a line to see them all' },
-      { v: '2.2.0', text: 'Hide Apple also leaves out Apple\'s own apps and background services, whatever they connect to, while browsers and mail stay in view' },
-      { v: '2.2.0', text: 'The sidebar lists each app once, together with its helpers' }
-    ],
-    tech: 'Network Extension content filter (system extension) · NEFilterDataProvider · Code Signing Services audit-token lookup · ip-api.com · SwiftUI Table · Liquid Glass with Sequoia fallback · Swift 6',
     screenshots: {
       mac: [],
       iphone: [],
