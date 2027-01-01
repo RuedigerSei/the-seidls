@@ -625,7 +625,7 @@
 const appVersions = {
   audiorec: [{ label: '', version: '1.4.0' }],
   wavesmith: [{ label: '', version: '3.7.1' }],
-  bookplayer: [{ label: '', version: '3.4.0' }],
+  bookplayer: [{ label: '', version: '3.4.1' }],
   shelfspoken: [{ label: '', version: '6.22.1' }],
   enki: [{ label: 'Mac', version: '2.6.1' }, { label: 'iPhone', version: '1.1.0' }, { label: 'EnkiBridge', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.2.0' }],
@@ -642,7 +642,7 @@ const appVersions = {
   workouts: [{ label: '', version: '2.6.0' }],
   nagnag: [{ label: '', version: '1.5.0' }],
   note4note: [{ label: '', version: '0.6.0' }],
-  shop2shop: [{ label: '', version: '0.1.0' }]
+  shop2shop: [{ label: '', version: '0.2.0' }]
 };
 // END GENERATED VERSIONS
 
@@ -972,7 +972,8 @@ const apps = [
       { v: '3.2.0', text: 'Back to your last place: after any jump, one tap returns to where you were listening, with earlier places a long press away' },
       { v: '3.2.0', text: 'The scrubber and the chapter buttons ask before they jump, so a stray touch never loses your place' },
       { v: '3.3.0', text: 'Go on with a book on the Mac and come back: the place and the bookmarks are shared with ShelfSpoken' },
-      { v: '3.4.0', text: 'Unfolded iPhone Duo: chapters, characters and bookmarks beside the text that follows the narration, with the controls in one row' }
+      { v: '3.4.0', text: 'Unfolded iPhone Duo: chapters, characters and bookmarks beside the text that follows the narration, with the controls in one row' },
+      { v: '3.4.1', text: 'A paused book stays paused when another app\'s sound ends, and the text comes back at your paragraph after iOS has closed the page' }
     ],
     tech: 'AVFoundation · AVAudioEngine · AVAudioUnitTimePitch · SwiftData · MediaPlayer · CoreImage',
     screenshots: {
@@ -1926,12 +1927,20 @@ const apps = [
       'Items sort themselves into aisles, in your store\'s order',
       'Siri adds items, crosses them off and says what is left',
       'Works without a signal and catches up later',
+      'Imports your lists from AnyList',
+      'Corrects typos and notices when something similar is on the list already',
       'Stores, prices and running totals, with a comparison of what the list costs where',
       'Widgets and an Apple Watch app for crossing off at the store',
       'Favorites, recent items, amounts, notes and photos'
     ],
     duo: 'Unfolded, your lists and the open list sit side by side. Folded, it is one column with the buttons down the right edge and the field for adding items at the bottom.',
     features: [
+      { v: '0.2.0', text: 'Import a list from AnyList, with amounts, notes and what was checked off, as a new list or into one you have' },
+      { v: '0.2.0', text: 'Typos are corrected as you add an item, with Undo; brand names stay as you typed them' },
+      { v: '0.2.0', text: 'Type an item that is crossed off or hidden, and it is back on the list' },
+      { v: '0.2.0', text: 'Asks before adding "Cashews" when "Organic Cashews" is on the list already' },
+      { v: '0.2.0', text: 'Hundreds more products and brands find their category by themselves' },
+      { v: '0.2.0', text: 'A guide to the whole app, with search, on Mac and iPhone' },
       { v: '0.1.0', text: 'Invite people to a list through iCloud, list by list; anyone on it can add, change and cross off' },
       { v: '0.1.0', text: 'Changes made without a signal are merged item by item, and the later tap wins' },
       { v: '0.1.0', text: 'The same item added twice by two people can be combined into one, with the amounts added up' },
