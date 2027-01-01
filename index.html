@@ -625,8 +625,8 @@
 const appVersions = {
   audiorec: [{ label: '', version: '1.4.0' }],
   wavesmith: [{ label: '', version: '3.7.1' }],
-  bookplayer: [{ label: '', version: '3.2.0' }],
-  shelfspoken: [{ label: '', version: '6.21.2' }],
+  bookplayer: [{ label: '', version: '3.4.0' }],
+  shelfspoken: [{ label: '', version: '6.22.1' }],
   enki: [{ label: 'Mac', version: '2.6.1' }, { label: 'iPhone', version: '1.1.0' }, { label: 'EnkiBridge', version: '1.1.0' }],
   siftit: [{ label: '', version: '1.2.0' }],
   vaulta: [{ label: '', version: '1.2.0' }],
@@ -641,7 +641,8 @@ const appVersions = {
   biometric: [{ label: '', version: '1.2.0' }],
   workouts: [{ label: '', version: '2.6.0' }],
   nagnag: [{ label: '', version: '1.5.0' }],
-  note4note: [{ label: '', version: '0.6.0' }]
+  note4note: [{ label: '', version: '0.6.0' }],
+  shop2shop: [{ label: '', version: '0.1.0' }]
 };
 // END GENERATED VERSIONS
 
@@ -665,6 +666,8 @@ const apps = [
     ],
     duo: 'The library grid fills the inner display with as many columns as fit, rather than two phone-width columns; the outer display shows the standard phone layout with the bars on the side. A book\'s detail screen puts a capped-size cover beside the title block, in the same proportions as the Mac, and an Edit button opens every field (subtitle, series, genre, tags, publisher, ASIN, cover, length and blurb).',
     features: [
+      { v: '6.22.0', text: 'Goes on where you last listened on the iPhone, and hands the book back, with shared bookmarks' },
+      { v: '6.22.0', text: 'Listening fills in a book\'s progress and moves it to Finished, with the date, when it ends' },
       { v: '6.21.0', text: 'Offers to upload newly downloaded and unlocked titles to cloud storage, together with their illustrations' },
       { v: '6.20.0', text: 'The shared list of purchased titles shows which extra material each title has: text, read-along timing, characters and illustrations' },
       { v: '6.20.0', text: 'Finds a chapter the audiobook file lacks in what the narrator says, and adds it after you have seen it' },
@@ -967,7 +970,9 @@ const apps = [
       { v: '3.1.3', text: 'The lock screen and the car show the current chapter as the title, with the author and the book under it' },
       { v: '3.1.3', text: 'Finds a book\'s EPUB, read-along and PDF in a folder inside the book\'s folder too' },
       { v: '3.2.0', text: 'Back to your last place: after any jump, one tap returns to where you were listening, with earlier places a long press away' },
-      { v: '3.2.0', text: 'The scrubber and the chapter buttons ask before they jump, so a stray touch never loses your place' }
+      { v: '3.2.0', text: 'The scrubber and the chapter buttons ask before they jump, so a stray touch never loses your place' },
+      { v: '3.3.0', text: 'Go on with a book on the Mac and come back: the place and the bookmarks are shared with ShelfSpoken' },
+      { v: '3.4.0', text: 'Unfolded iPhone Duo: chapters, characters and bookmarks beside the text that follows the narration, with the controls in one row' }
     ],
     tech: 'AVFoundation · AVAudioEngine · AVAudioUnitTimePitch · SwiftData · MediaPlayer · CoreImage',
     screenshots: {
@@ -1895,6 +1900,55 @@ const apps = [
       duo: [
         'screenshots/note4note/01-list-and-note-side-by-side-inner-display.png',
         'screenshots/note4note/02-notebooks-sidebar-inner-display.png'
+      ],
+      watch: []
+    }
+  },
+  {
+    id: 'shop2shop',
+    category: 'productivity',
+    name: 'Shop2Shop',
+    platform: 'Mac · iPhone · iPhone Duo',
+    devices: ['mac', 'iphone', 'duo'],
+    icon: 'icons/shop2shop.png',
+    tagline: 'Shopping lists for the whole household, in the order you walk the store',
+    summary: 'Shop2Shop keeps shopping lists on Mac and iPhone and lets you share each one with the people you choose. What you type goes into the right category by itself, and the categories are numbered like aisle signs, in the order you walk your store. Everyone on a list can add and cross off, also without a signal; the changes come together when the phone is back online. Siri adds items, crosses them off and says what is left. There is no account to create and no server besides iCloud.',
+    main: [
+      'Share each list with the people you choose, through iCloud',
+      'Items sort themselves into aisles, in your store\'s order',
+      'Siri adds items, crosses them off and says what is left',
+      'Works without a signal and catches up later',
+      'Favorites, recent items, amounts, notes and photos'
+    ],
+    duo: 'Unfolded, your lists and the open list sit side by side. Folded, it is one column with the buttons down the right edge and the field for adding items at the bottom.',
+    features: [
+      { v: '0.1.0', text: 'Invite people to a list through iCloud, list by list; anyone on it can add, change and cross off' },
+      { v: '0.1.0', text: 'Changes made without a signal are merged item by item, and the later tap wins' },
+      { v: '0.1.0', text: 'The same item added twice by two people can be combined into one, with the amounts added up' },
+      { v: '0.1.0', text: 'Say "Add apples to Shop2Shop" and Siri answers with the item and the list; it also crosses items off and says what is left' },
+      { v: '0.1.0', text: 'New items find their category from a built-in word list, then from what the list has learned' },
+      { v: '0.1.0', text: 'Numbered categories that you add, rename and drag into the order of your store' },
+      { v: '0.1.0', text: 'Understands amounts as you type, such as "2 lb apples", and suggests items' },
+      { v: '0.1.0', text: 'Quantity, unit, package size, a note and a photo for each item' },
+      { v: '0.1.0', text: 'Favorites and recent items, shared with everyone on the list' },
+      { v: '0.1.0', text: 'Paste a whole list, send it as text, print it, or start a new list from an old one' },
+      { v: '0.1.0', text: 'Sort by category, by hand or A to Z, search, and hide what is crossed off' },
+      { v: '0.1.0', text: 'Lists and items can be found in Spotlight' },
+      { v: '0.1.0', text: 'Six themes, and a step-by-step guide for setting up Siri' }
+    ],
+    tech: 'Swift 6 · SwiftUI · CloudKit sharing · CKSyncEngine · SwiftData · App Intents · Core Spotlight · Local SwiftPM package',
+    screenshots: {
+      mac: [
+        'screenshots/shop2shop/01-a-shared-list-and-an-item.png',
+        'screenshots/shop2shop/02-a-shared-list-dark.png',
+        'screenshots/shop2shop/03-categories-in-store-order.png'
+      ],
+      iphone: [],
+      duo: [
+        'screenshots/shop2shop/01-lists-beside-the-open-list-inner-display.png',
+        'screenshots/shop2shop/02-a-list-outer-display.png',
+        'screenshots/shop2shop/03-all-lists-outer-display.png',
+        'screenshots/shop2shop/04-people-on-a-list-outer-display.png'
       ],
       watch: []
     }
