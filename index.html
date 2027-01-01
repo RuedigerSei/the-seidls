@@ -1908,16 +1908,18 @@ const apps = [
     id: 'shop2shop',
     category: 'productivity',
     name: 'Shop2Shop',
-    platform: 'Mac · iPhone · iPhone Duo',
-    devices: ['mac', 'iphone', 'duo'],
+    platform: 'Mac · iPhone · iPhone Duo · Apple Watch',
+    devices: ['mac', 'iphone', 'duo', 'watch'],
     icon: 'icons/shop2shop.png',
     tagline: 'Shopping lists for the whole household, in the order you walk the store',
-    summary: 'Shop2Shop keeps shopping lists on Mac and iPhone and lets you share each one with the people you choose. What you type goes into the right category by itself, and the categories are numbered like aisle signs, in the order you walk your store. Everyone on a list can add and cross off, also without a signal; the changes come together when the phone is back online. Siri adds items, crosses them off and says what is left. There is no account to create and no server besides iCloud.',
+    summary: 'Shop2Shop keeps shopping lists on Mac, iPhone and Apple Watch and lets you share each one with the people you choose. What you type goes into the right category by itself, and the categories are numbered like aisle signs, in the order you walk your store. Everyone on a list can add and cross off, also without a signal; the changes come together when the phone is back online. Give items a store and a price, and the list shows one store at a time and what it will cost there. Siri adds items, crosses them off and says what is left. There is no account to create and no server besides iCloud.',
     main: [
       'Share each list with the people you choose, through iCloud',
       'Items sort themselves into aisles, in your store\'s order',
       'Siri adds items, crosses them off and says what is left',
       'Works without a signal and catches up later',
+      'Stores, prices and running totals, with a comparison of what the list costs where',
+      'Widgets and an Apple Watch app for crossing off at the store',
       'Favorites, recent items, amounts, notes and photos'
     ],
     duo: 'Unfolded, your lists and the open list sit side by side. Folded, it is one column with the buttons down the right edge and the field for adding items at the bottom.',
@@ -1929,6 +1931,12 @@ const apps = [
       { v: '0.1.0', text: 'New items find their category from a built-in word list, then from what the list has learned' },
       { v: '0.1.0', text: 'Numbered categories that you add, rename and drag into the order of your store' },
       { v: '0.1.0', text: 'Understands amounts as you type, such as "2 lb apples", and suggests items' },
+      { v: '0.1.0', text: 'Stores for each list, and a filter that shows only what to get at the one you are in' },
+      { v: '0.1.0', text: 'What an item costs at each store, a running total, and a comparison of stores' },
+      { v: '0.1.0', text: 'Folders for your lists' },
+      { v: '0.1.0', text: 'A reminder on iPhone when you are near a store that still has items on a list' },
+      { v: '0.1.0', text: 'Widgets for the Home Screen and the Mac, where you cross items off without opening the app, and a count on the Lock Screen' },
+      { v: '0.1.0', text: 'An Apple Watch app with its own iCloud connection: see your lists, cross off, add an item by voice and choose a store' },
       { v: '0.1.0', text: 'Quantity, unit, package size, a note and a photo for each item' },
       { v: '0.1.0', text: 'Favorites and recent items, shared with everyone on the list' },
       { v: '0.1.0', text: 'Paste a whole list, send it as text, print it, or start a new list from an old one' },
@@ -1950,7 +1958,11 @@ const apps = [
         'screenshots/shop2shop/03-all-lists-outer-display.png',
         'screenshots/shop2shop/04-people-on-a-list-outer-display.png'
       ],
-      watch: []
+      watch: [
+        'screenshots/shop2shop/01-lists-and-what-is-left.png',
+        'screenshots/shop2shop/02-crossing-off.png',
+        'screenshots/shop2shop/03-choosing-a-store.png'
+      ]
     }
   },
   {
